@@ -2,171 +2,248 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAFIA LIFE - Real Avatar + Voice</title>
+<title>MAFIA LIFE - REAL ACTION</title>
 <style>
-  body{margin:0;overflow:hidden;font-family:Arial;background:#000}
-  #ui{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
-  button{padding:14px 20px;border:none;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
-  #talkBtn{background:#ff2d55;color:#fff;box-shadow:0 0 20px #ff2d55}
-  #speakBtn{background:#fff;color:#000}
-  #status{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:10}
-  #subtitle{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:#fff;padding:12px 20px;border-radius:15px;max-width:90%;text-align:center;display:none;z-index:10}
+  body{margin:0;overflow:hidden;background:#000;font-family:Arial}
+  #hud{position:fixed;top:15px;left:15px;color:#fff;z-index:10;background:rgba(0,0,0,.6);padding:12px 16px;border-radius:12px}
+  #healthBar{width:180px;height:12px;background:#333;border-radius:10px;overflow:hidden;margin-top:6px}
+  #health{width:100%;height:100%;background:#ff2d55;transition:.3s}
+  #cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:28px;z-index:10;text-shadow:0 0 10px #000}
+  #score{position:fixed;top:15px;right:15px;color:#fff;background:rgba(0,0,0,.6);padding:12px 16px;border-radius:12px;z-index:10;font-weight:bold}
+  #start{position:fixed;inset:0;background:rgba(0,0,0,.85);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;text-align:center;padding:20px}
+  #start h1{font-size:38px;margin:0;color:#ff2d55}
+  #start button{padding:16px 35px;font-size:20px;background:#ff2d55;color:#fff;border:none;border-radius:30px;margin-top:20px;cursor:pointer}
+  #controls{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.6);padding:10px 18px;border-radius:20px;font-size:13px;z-index:10;white-space:nowrap}
 </style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="status">🎮 MAFIA LIFE - Loading Real Human...</div>
-<div id="subtitle"></div>
-<div id="ui">
-  <button id="talkBtn">🎤 HOLD TO TALK</button>
-  <button id="speakBtn">🔊 MAKE HIM TALK</button>
-</div>
+<div id="hud">🔥 MAFIA LIFE <div>Health</div><div id="healthBar"><div id="health"></div></div><div id="ammo">🔫 Ammo: 30</div></div>
+<div id="score">💰 Score: 0 | 🎯 Kills: 0</div>
+<div id="cross">+</div>
+<div id="start"><h1>MAFIA LIFE</h1><p>Real Action Game - Lagos City</p><p>WASD Move | Mouse Aim | CLICK Shoot | SPACE Jump | SHIFT Run</p><button onclick="startGame()">▶ START GAME</button></div>
+<div id="controls">W A S D Move | Mouse Aim | Click Shoot</div>
 
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
-// --- WORLD (Your City) ---
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x91b9d9);
-scene.fog = new THREE.Fog(0x91b9d9, 100, 500);
-const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, 0.1, 1000);
-camera.position.set(0, 4, 10);
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
+let scene,camera,renderer,controls,player,avatar;
+let keys={}, bullets=[], enemies=[], cars=[];
+let health=100, ammo=30, score=0, kills=0, started=false, velocityY=0, isJumping=false;
+let enemyBullets=[];
+
+function startGame(){
+  document.getElementById('start').style.display='none';
+  controls.lock(); started=true;
+}
+window.startGame=startGame;
+
+// WORLD - REALISTIC
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87b5d6);
+scene.fog=new THREE.Fog(0x87b5d6,80,400);
+camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+camera.position.set(0,1.7,5);
+renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 2));
-const sun = new THREE.DirectionalLight(0xffffff, 3);
-sun.position.set(50,100,30); sun.castShadow = true; scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x3a4a3a,1.5));
+const sun=new THREE.DirectionalLight(0xfff2d9,2.8); sun.position.set(80,120,50); sun.castShadow=true;
+sun.shadow.camera.left=-150; sun.shadow.camera.right=150; sun.shadow.camera.top=150; sun.shadow.camera.bottom=-150;
+sun.shadow.mapSize.set(2048,2048); scene.add(sun);
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(500,500), new THREE.MeshStandardMaterial({color:0x71856a}));
-ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+// Ground - Real Asphalt + Grass
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600), new THREE.MeshStandardMaterial({color:0x5a6b4a,roughness:1}));
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 
-function makeRoad(x,z,w,d){
-  const r = new THREE.Mesh(new THREE.BoxGeometry(w,0.08,d), new THREE.MeshStandardMaterial({color:0x30343a}));
-  r.position.set(x,0.05,z); scene.add(r);
+// Roads with lane markings
+function road(x,z,w,d){
+  const r=new THREE.Mesh(new THREE.BoxGeometry(w,0.1,d), new THREE.MeshStandardMaterial({color:0x23272e,roughness:0.9}));
+  r.position.set(x,0.05,z); r.receiveShadow=true; scene.add(r);
+  // Yellow line
+  const line=new THREE.Mesh(new THREE.BoxGeometry(w>20?w:0.3,0.12,d>20?d:0.3), new THREE.MeshStandardMaterial({color:0xffd700}));
+  line.position.set(x,0.06,z); scene.add(line);
 }
-makeRoad(0,0,500,18); makeRoad(0,0,18,500);
+road(0,0,600,16); road(0,0,16,600); road(0,90,600,14); road(90,0,14,600); road(0,-90,600,14); road(-90,0,14,600);
 
-function makeBuilding(x,z,w,h,d){
-  const b = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(0.6,0.12,0.6)}));
-  b.position.set(x,h/2,z); b.castShadow=true; scene.add(b);
+// Buildings - REAL colors + windows glow
+function building(x,z,w,h,d){
+  const colors=[0x8a8f98,0x9a7b5f,0x6b7f9a,0x7a6b8a,0xb5a89a,0x5f6b7a];
+  const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:colors[Math.floor(Math.random()*colors.length)],roughness:0.7}));
+  b.position.set(x,h/2,z); b.castShadow=true; b.receiveShadow=true; scene.add(b);
+  // Windows - many small windows
+  for(let i=0;i<6;i++) for(let j=0;j<4;j++){
+    const win=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.5), new THREE.MeshStandardMaterial({color:0x9ad6ff,metalness:0.8,roughness:0.2,emissive:0x2a4a66,emissiveIntensity:0.3}));
+    win.position.set(x-w/2+2+i*2.2, 4+j*4, z+d/2+0.05); scene.add(win);
+  }
+  // Roof AC
+  const ac=new THREE.Mesh(new THREE.BoxGeometry(3,1,3), new THREE.MeshStandardMaterial({color:0x444444}));
+  ac.position.set(x,h+0.5,z); scene.add(ac);
 }
-for(let x=-120;x<=120;x+=35) for(let z=-120;z<=120;z+=35){
-  if(Math.abs(x)<18||Math.abs(z)<18) continue;
-  makeBuilding(x,z,16,15+Math.random()*65,16);
+for(let x=-150;x<=150;x+=38) for(let z=-150;z<=150;z+=38){
+  if(Math.abs(x)<20||Math.abs(z)<20) continue;
+  building(x,z,18,20+Math.random()*70,18);
 }
 
-// --- REAL HUMAN AVATAR ---
-const player = new THREE.Group(); scene.add(player);
-let avatar = null, headBone = null;
+// Street Lights
+function streetLight(x,z){
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.2,7,8), new THREE.MeshStandardMaterial({color:0x222222}));
+  pole.position.set(x,3.5,z); pole.castShadow=true; scene.add(pole);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.4,10,10), new THREE.MeshStandardMaterial({color:0xffffaa,emissive:0xffff00,emissiveIntensity:1.5}));
+  bulb.position.set(x,7,z); scene.add(bulb);
+}
+for(let i=-100;i<=100;i+=40){ streetLight(i,10); streetLight(i,-10); streetLight(10,i); }
 
-const loader = new GLTFLoader();
-// 👇 CHANGE THIS LINK to your own Ready Player Me avatar link!
-// Go to readyplayer.me -> Create Avatar -> Copy .glb link
-const AVATAR_URL = "https://models.readyplayer.me/65a8d9f8a1c8a0f5b1e2a3c4.glb"; 
-// Backup if that fails: use a free realistic man
-const BACKUP_URL = "https://threejs.org/examples/models/gltf/Soldier.glb";
+// Trees - Realistic
+function tree(x,z){
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.6,4,8), new THREE.MeshStandardMaterial({color:0x4a2f1a}));
+  t.position.set(x,2,z); t.castShadow=true; scene.add(t);
+  for(let i=0;i<3;i++){
+    const l=new THREE.Mesh(new THREE.SphereGeometry(2+Math.random(),10,10), new THREE.MeshStandardMaterial({color:0x1e5a2a,roughness:1}));
+    l.position.set(x+(Math.random()-0.5)*1.5,5+i*1.2,z+(Math.random()-0.5)*1.5); l.castShadow=true; scene.add(l);
+  }
+}
+for(let i=0;i<60;i++) tree((Math.random()-0.5)*280,(Math.random()-0.5)*280);
 
-loader.load(AVATAR_URL, (gltf)=>{
-  avatar = gltf.scene;
-  avatar.scale.set(1.8,1.8,1.8);
-  avatar.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
-  player.add(avatar);
-  document.getElementById('status').innerText = "✅ Real Human Loaded! Use W A S D to move";
-  // Find head for talking animation
-  avatar.traverse(o=>{ if(o.name.toLowerCase().includes('head')) headBone = o; });
-}, undefined, ()=>{
-  loader.load(BACKUP_URL, (gltf)=>{
-    avatar = gltf.scene; avatar.scale.set(1.5,1.5,1.5); player.add(avatar);
-    document.getElementById('status').innerText = "✅ Soldier Loaded! Change AVATAR_URL for your own face";
+// CARS - Moving Real Cars
+function makeCar(color){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.9,4.5), new THREE.MeshStandardMaterial({color,metalness:0.6,roughness:0.3}));
+  body.position.y=0.7; body.castShadow=true; g.add(body);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.7,2.2), new THREE.MeshStandardMaterial({color:0x111111,metalness:0.9,roughness:0.1}));
+  cabin.position.y=1.4; g.add(cabin);
+  const wheelGeo=new THREE.CylinderGeometry(0.4,0.4,0.3,12);
+  const wheelMat=new THREE.MeshStandardMaterial({color:0x000000});
+  [[-1.1,1.5],[1.1,1.5],[-1.1,-1.5],[1.1,-1.5]].forEach(([x,z])=>{
+    const w=new THREE.Mesh(wheelGeo,wheelMat); w.rotation.z=Math.PI/2; w.position.set(x,0.4,z); g.add(w);
   });
+  // Headlight
+  const light=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.2,0.1), new THREE.MeshStandardMaterial({color:0xffffcc,emissive:0xffff00,emissiveIntensity:1}));
+  light.position.set(0,0.7,2.3); g.add(light);
+  return g;
+}
+const carColors=[0xff0000,0x00ff00,0x0000ff,0xffff00,0xffffff,0x000000,0xff6600];
+for(let i=0;i<8;i++){
+  const c=makeCar(carColors[i]); c.position.set(-100+i*30,0, i%2==0?8:-8); c.rotation.y=i%2==0?Math.PI/2:Math.PI/2; scene.add(c);
+  cars.push({mesh:c, speed:0.15+Math.random()*0.2, dir:i%2==0?1:-1, road: i%2==0?8:-8});
+}
+
+// PLAYER - Real Soldier with Gun
+player=new THREE.Group(); scene.add(player);
+const loader=new GLTFLoader();
+loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",(gltf)=>{
+  avatar=gltf.scene; avatar.scale.set(1.6,1.6,1.6); avatar.position.y=0;
+  avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
+  player.add(avatar);
+  // Gun - Black Rifle
+  const gun=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.9), new THREE.MeshStandardMaterial({color:0x111111,metalness:0.8}));
+  gun.position.set(0.3,1.2,0.5); player.add(gun);
+  const gunTip=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.2,8), new THREE.MeshStandardMaterial({color:0x222222}));
+  gunTip.rotation.x=Math.PI/2; gunTip.position.set(0.3,1.2,1); player.add(gunTip);
 });
+player.position.set(0,0,20);
 
-// --- MOVEMENT ---
-const keys = {};
-addEventListener('keydown', e=> keys[e.key.toLowerCase()]=true);
-addEventListener('keyup', e=> keys[e.key.toLowerCase()]=false);
-const controls = new OrbitControls(camera, renderer.domElement);
+// ENEMIES - Mafia Guys
+function spawnEnemy(){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.4,0.9,6,12), new THREE.MeshStandardMaterial({color:0x111111}));
+  body.position.y=1; body.castShadow=true; g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,16), new THREE.MeshStandardMaterial({color:0x8a5a3a}));
+  head.position.y=1.9; g.add(head);
+  const hat=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.38,0.25,16), new THREE.MeshStandardMaterial({color:0x000000}));
+  hat.position.y=2.15; g.add(hat);
+  const gun=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.1,0.7), new THREE.MeshStandardMaterial({color:0x222222}));
+  gun.position.set(0.3,1.2,0.5); g.add(gun);
+  const x=(Math.random()-0.5)*150, z=(Math.random()-0.5)*150;
+  g.position.set(x,0,z);
+  scene.add(g);
+  enemies.push({mesh:g, hp:3, speed:0.04+Math.random()*0.03});
+}
+for(let i=0;i<6;i++) spawnEnemy();
 
-// --- VOICE SYSTEM ---
-const subtitle = document.getElementById('subtitle');
-const status = document.getElementById('status');
+// CONTROLS - First Person Action
+controls=new PointerLockControls(camera, document.body);
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+addEventListener('click',()=>{ if(started) shoot(); });
 
-function speak(text){
-  subtitle.style.display='block'; subtitle.innerText = "🗣️ Mafia Boss: " + text;
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = 0.95; u.pitch = 0.6; // Deep mafia voice
-  u.voice = speechSynthesis.getVoices().find(v=>v.name.includes('Daniel')||v.name.includes('Male')) || null;
-  u.onend = ()=>{ subtitle.style.display='none'; };
-  speechSynthesis.speak(u);
-  // Talking animation - head bob
-  if(headBone) headBone.rotation.x = 0.1;
-  setTimeout(()=>{ if(headBone) headBone.rotation.x = 0; }, 800);
+function shoot(){
+  if(ammo<=0){ ammo=30; document.getElementById('ammo').innerText="🔫 Reloading..."; setTimeout(()=>document.getElementById('ammo').innerText="🔫 Ammo: 30",800); return; }
+  ammo--; document.getElementById('ammo').innerText="🔫 Ammo: "+ammo;
+  // Sound - Gunshot
+  try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=150; o.type='square'; g.gain.setValueAtTime(0.3,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.15); o.start(); o.stop(ctx.currentTime+0.15); }catch(e){}
+  // Muzzle Flash
+  const flash=new THREE.Mesh(new THREE.SphereGeometry(0.25,8,8), new THREE.MeshBasicMaterial({color:0xffff00}));
+  flash.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(1)); scene.add(flash);
+  setTimeout(()=>scene.remove(flash),80);
+  // Bullet
+  const b=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8), new THREE.MeshBasicMaterial({color:0xffff00}));
+  b.position.copy(camera.position); b.userData.dir=camera.getWorldDirection(new THREE.Vector3()); scene.add(b); bullets.push(b);
 }
 
-// AI Replies
-const replies = [
-  "Yo, welcome to Mafia Life. You ready to run this city?",
-  "Listen, in this city, you either boss up or get bossed. Which one you be?",
-  "I don see you. You look like person wey fit make money for this street.",
-  "Follow me. I go show you where the money dey hide for Lagos.",
-  "No fear, I got you. Nobody go touch you for my city."
-];
-
-document.getElementById('speakBtn').onclick = ()=>{
-  speak(replies[Math.floor(Math.random()*replies.length)]);
-};
-
-// Voice Recognition - Talk to him
-const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null;
-if(SpeechRec){
-  rec = new SpeechRec(); rec.lang = 'en-NG'; rec.continuous = false;
-  rec.onresult = (e)=>{
-    const said = e.results[0][0].transcript.toLowerCase();
-    status.innerText = "You said: " + said;
-    if(said.includes('hello')||said.includes('hi')) speak("Hello boss, welcome to my city. You good?");
-    else if(said.includes('money')) speak("Money? Follow me, we go make plenty money today.");
-    else if(said.includes('who are you')) speak("I am the Mafia Boss of this city. Everybody dey respect me.");
-    else if(said.includes('bye')) speak("Alright, stay safe for street. Come back soon.");
-    else speak("I hear you. You say " + said + ". In Mafia Life, we move with action, not just talk.");
-  };
-}
-document.getElementById('talkBtn').onclick = ()=>{
-  if(!rec) return alert("Your browser no support voice. Use Chrome.");
-  status.innerText = "🎤 Listening... Talk now!";
-  rec.start();
-};
-
-// --- ANIMATE ---
+// GAME LOOP
+const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate);
-  const speed = 0.08;
-  if(keys['w']) player.position.z -= speed;
-  if(keys['s']) player.position.z += speed;
-  if(keys['a']) player.position.x -= speed;
-  if(keys['d']) player.position.x += speed;
-  if(avatar && (keys['w']||keys['a']||keys['s']||keys['d'])){
-    avatar.position.y = Math.abs(Math.sin(Date.now()*0.01))*0.08; // Walking bounce
-  }
-  camera.position.set(player.position.x, 4, player.position.z + 10);
-  controls.target.copy(player.position); controls.target.y = 1.5;
-  controls.update();
-  renderer.render(scene, camera);
+  if(!started){ renderer.render(scene,camera); return; }
+  const speed=keys['shift']?0.25:0.12;
+  const forward=new THREE.Vector3(); controls.getObject().getWorldDirection(forward); forward.y=0; forward.normalize();
+  const right=new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0,1,0));
+  if(keys['w']) camera.position.add(forward.clone().multiplyScalar(speed));
+  if(keys['s']) camera.position.add(forward.clone().multiplyScalar(-speed));
+  if(keys['a']) camera.position.add(right.clone().multiplyScalar(-speed));
+  if(keys['d']) camera.position.add(right.clone().multiplyScalar(speed));
+  // Jump
+  if(keys[' '] && !isJumping){ velocityY=0.22; isJumping=true; }
+  if(isJumping){ camera.position.y+=velocityY; velocityY-=0.012; if(camera.position.y<=1.7){camera.position.y=1.7; isJumping=false;} }
+  // Player follows camera
+  player.position.set(camera.position.x,0,camera.position.z+1.5);
+  player.rotation.y=Math.atan2(forward.x,forward.z);
+  // Cars move
+  cars.forEach(c=>{
+    c.mesh.position.x+=c.speed*c.dir;
+    if(c.mesh.position.x>140) c.mesh.position.x=-140;
+    if(c.mesh.position.x<-140) c.mesh.position.x=140;
+    c.mesh.rotation.y=Math.PI/2;
+  });
+  // Bullets
+  bullets.forEach((b,i)=>{
+    b.position.add(b.userData.dir.clone().multiplyScalar(2));
+    // Hit enemy?
+    enemies.forEach((en,ei)=>{
+      if(b.position.distanceTo(en.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.2){
+        en.hp--; scene.remove(b); bullets.splice(i,1);
+        // Blood effect
+        const blood=new THREE.Mesh(new THREE.SphereGeometry(0.3,8,8), new THREE.MeshBasicMaterial({color:0xff0000}));
+        blood.position.copy(en.mesh.position); blood.position.y=1; scene.add(blood); setTimeout(()=>scene.remove(blood),200);
+        if(en.hp<=0){
+          scene.remove(en.mesh); enemies.splice(ei,1); kills++; score+=100;
+          document.getElementById('score').innerText=`💰 Score: ${score} | 🎯 Kills: ${kills}`;
+          setTimeout(spawnEnemy,1500);
+        }
+      }
+    });
+    if(b.position.length()>300){ scene.remove(b); bullets.splice(i,1); }
+  });
+  // Enemies chase you
+  enemies.forEach(en=>{
+    const dir=camera.position.clone().sub(en.mesh.position); dir.y=0; dir.normalize();
+    en.mesh.position.add(dir.clone().multiplyScalar(en.speed));
+    en.mesh.lookAt(camera.position.x,0,camera.position.z);
+    if(en.mesh.position.distanceTo(camera.position)<2){
+      health-=0.5; document.getElementById('health').style.width=health+"%";
+      if(health<=0){ alert("YOU DIE! Score: "+score); location.reload(); }
+    }
+  });
+  renderer.render(scene,camera);
 }
 animate();
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 </script>
 </body>
 </html>
