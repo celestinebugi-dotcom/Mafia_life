@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAFIA LIFE - WORLD BOSS</title>
+<title>MAFIA LIFE - REAL GUY</title>
 <style>
   body{margin:0;overflow:hidden;background:#000;font-family:Arial}
   #menu{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200');background-size:cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:50;text-align:center;padding:15px}
@@ -24,10 +24,10 @@
 </head>
 <body>
 <div id="vignette"></div>
-<div id="menu"><h1>MAFIA <span>LIFE</span></h1><p>👑 WORLD BOSS • Travel Country to Country</p>
+<div id="menu"><h1>MAFIA <span>LIFE</span></h1><p>👑 REAL GUY • REAL WALK • REAL CAR • 100 PEOPLE</p>
   <button class="bigBtn" style="background:#ff2d55;color:#fff" onclick="startGame('mission')">🎯 MISSION MODE</button>
   <button class="bigBtn" style="background:#fff" onclick="startGame('free')">🌆 FREE MODE</button>
-  <p>WASD Move | Drag Camera | E Shop | F Car | Click Shoot | T Travel</p>
+  <p>WASD Walk | Drag Camera | E Shop | F Car | Click Shoot</p>
 </div>
 <div id="hud">👑 <b>YOU - MAFIA GUY</b><div>❤️ Health</div><div id="healthBar"><div id="health"></div></div><div id="moneyTxt">💰 ₦10,000</div><div id="respectTxt">⭐ Respect: 0</div></div>
 <div id="topBar"><div id="modeTxt">MODE: -</div><div id="missionTxt">🎯 Go to BOSS HOUSE</div><div id="countryTxt">📍 LAGOS 🇳🇬</div></div>
@@ -38,21 +38,19 @@
   <button onclick="travel('Dubai')" id="btnDubai">🇦🇪 Dubai</button>
 </div>
 <div id="msg"></div>
-<div id="shop"><h2>🛒 MAFIA SHOP - VEHICLES & MORE</h2><p id="shopMoney">₦10,000</p>
-  <h3>🚗 VEHICLES - PLENTY!</h3>
-  <button onclick="buyVehicle('bike','🏍️ Bike - ₦3,000','#111')" style="background:#333;color:#fff">🏍️ Bike - ₦3,000 (Fast for street)</button>
-  <button onclick="buyVehicle('taxi','🚕 Taxi Car - ₦5,000','#ffd700')" style="background:#ffd700">🚕 Taxi Car - ₦5,000</button>
-  <button onclick="buyVehicle('gwagon','🚙 G-Wagon - ₦15,000','#000')" style="background:#111;color:#fff">🚙 G-Wagon - ₦15,000 (Boss car)</button>
-  <button onclick="buyVehicle('lambo','🏎️ Lamborghini - ₦30,000','#ff2d55')" style="background:#ff2d55;color:#fff">🏎️ Lamborghini - ₦30,000 (Fastest!)</button>
-  <button onclick="buyVehicle('range','🚘 Range Rover - ₦20,000','#fff')" style="background:#fff">🚘 Range Rover - ₦20,000</button>
-  <button onclick="buyVehicle('heli','🚁 Helicopter - ₦50,000','#00c853')" style="background:#00c853;color:#fff">🚁 Helicopter - ₦50,000 (Fly!)</button>
-  <h3>👔 MAFIA STUFF</h3>
-  <button onclick="buy('gun','🔫 Heavy Rifle')" style="background:#ff2d55;color:#fff">🔫 Heavy Rifle - ₦2,000</button>
-  <button onclick="buy('suit','👔 Boss Suit')" style="background:#ffd700">👔 Boss Suit - ₦3,000</button>
-  <button onclick="buy('health','❤️ Health')" style="background:#fff">❤️ Full Health - ₦500</button>
-  <button onclick="closeShop()" style="background:#333;color:#fff">❌ Close Shop</button>
+<div id="shop"><h2>🛒 MAFIA SHOP - REAL CARS</h2><p id="shopMoney">₦10,000</p>
+  <button onclick="buyVehicle('bike','🏍️ Bike - ₦3,000')" style="background:#333;color:#fff">🏍️ Bike - ₦3,000</button>
+  <button onclick="buyVehicle('taxi','🚕 Taxi - ₦5,000')" style="background:#ffd700">🚕 Taxi - ₦5,000</button>
+  <button onclick="buyVehicle('gwagon','🚙 G-Wagon - ₦15,000')" style="background:#111;color:#fff">🚙 G-Wagon - ₦15,000</button>
+  <button onclick="buyVehicle('lambo','🏎️ Lamborghini - ₦30,000')" style="background:#ff2d55;color:#fff">🏎️ Lamborghini - ₦30,000</button>
+  <button onclick="buyVehicle('range','🚘 Range Rover - ₦20,000')" style="background:#fff">🚘 Range Rover - ₦20,000</button>
+  <button onclick="buyVehicle('heli','🚁 Helicopter - ₦50,000')" style="background:#00c853;color:#fff">🚁 Helicopter - ₦50,000</button>
+  <button onclick="buy('gun')" style="background:#ff2d55;color:#fff">🔫 Heavy Rifle - ₦2,000</button>
+  <button onclick="buy('suit')" style="background:#ffd700">👔 Boss Suit - ₦3,000</button>
+  <button onclick="buy('health')" style="background:#fff">❤️ Full Health - ₦500</button>
+  <button onclick="closeShop()" style="background:#333;color:#fff">❌ Close</button>
 </div>
-<div id="controls">W A S D Move | Drag Camera | E Shop | F Car | T Travel | Click Shoot</div>
+<div id="controls">W A S D Walk | Drag Camera | E Shop | F Car | Click Shoot | T Travel</div>
 
 <script type="module">
 import * as THREE from "three";
@@ -62,20 +60,20 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 
-let scene,camera,renderer,composer,player,avatar,boss,car,shopObj,bossHouse,cityGroup,peopleGroup;
+let scene,camera,renderer,composer,player,boss,car,shopObj,bossHouse,cityGroup,peopleGroup;
 let keys={},bullets=[],enemies=[],peoples=[],myVehicles=[];
-let money=10000,health=100,mode='free',inCar=false,hasSuit=false,yaw=0,pitch=0.25,missionStep=0,currentCountry='Lagos',respect=0;
-let currentVehicle=null;
+let money=10000,health=100,mode='free',inCar=false,hasSuit=false,yaw=0,pitch=0.25,missionStep=0,currentCountry='Lagos',respect=0,currentVehicle=null;
+let playerParts={}; // legs, arms for walk animation
+let isWalking=false, walkTime=0;
 
 function showMsg(t){ const m=document.getElementById('msg'); m.innerText=t; m.style.display='block'; setTimeout(()=>m.style.display='none',4000); }
-window.startGame=(m)=>{ mode=m; document.getElementById('menu').style.display='none'; document.getElementById('modeTxt').innerText="MODE: "+m.toUpperCase(); if(m==='mission') showMsg("🎯 MISSION: Go meet BOSS for his House, e go give you first job!"); else showMsg("🌆 FREE MODE: You be Mafia Guy now! Explore, buy cars!"); };
+window.startGame=(m)=>{ mode=m; document.getElementById('menu').style.display='none'; document.getElementById('modeTxt').innerText="MODE: "+m.toUpperCase(); if(m==='mission') showMsg("🎯 MISSION: Go meet BOSS for his House!"); else showMsg("🌆 FREE MODE: You be Mafia Guy now!"); };
 
-// COUNTRIES - Different look per country
 const COUNTRIES={
-  Lagos:{sky:0x87a8c5,fog:0x87a8c5,building:0x8a8f98,ground:0x5a6b4a,name:"LAGOS 🇳🇬",msg:"Welcome to Lagos! This na your home. hustle start here!"},
-  London:{sky:0x9aa5b1,fog:0x9aa5b1,building:0x6b5a4a,ground:0x4a5a4a,name:"LONDON 🇬🇧",msg:"You don land London! Cold weather, big money, big police!"},
-  NewYork:{sky:0x87b5d6,fog:0x87b5d6,building:0x5a6b8a,ground:0x555555,name:"NEW YORK 🇺🇸",msg:"New York! City wey never sleep. Mafia dey everywhere!"},
-  Dubai:{sky:0xffd9a0,fog:0xffd9a0,building:0xd9c9a0,ground:0xc9a86a,name:"DUBAI 🇦🇪",msg:"Dubai! Rich city! Gold cars, big house, big money!"}
+  Lagos:{sky:0x87a8c5,fog:0x87a8c5,name:"LAGOS 🇳🇬",msg:"Welcome to Lagos! Hustle start here!"},
+  London:{sky:0x9aa5b1,fog:0x9aa5b1,name:"LONDON 🇬🇧",msg:"You don land London! Cold, big money!"},
+  NewYork:{sky:0x87b5d6,fog:0x87b5d6,name:"NEW YORK 🇺🇸",msg:"New York! City wey never sleep!"},
+  Dubai:{sky:0xffd9a0,fog:0xffd9a0,name:"DUBAI 🇦🇪",msg:"Dubai! Gold cars, big money!"}
 };
 window.travel=(country)=>{
   currentCountry=country; const c=COUNTRIES[country];
@@ -83,16 +81,11 @@ window.travel=(country)=>{
   document.getElementById('countryTxt').innerText="📍 "+c.name;
   document.querySelectorAll('#countryBar button').forEach(b=>b.classList.remove('active'));
   document.getElementById('btn'+country).classList.add('active');
-  // Change city look - remove old city, build new
-  if(cityGroup){ scene.remove(cityGroup); }
-  buildCity(c);
-  // Move player to new country center
+  if(cityGroup) scene.remove(cityGroup); buildCity();
   player.position.set(0,0,20); if(car) car.position.set(7,0,46);
-  showMsg("✈️ "+c.msg+" (Travel cost: ₦1,000)");
-  money=Math.max(0,money-1000); document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString();
+  showMsg("✈️ "+c.msg); money=Math.max(0,money-1000); document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString();
 };
 
-// WORLD SETUP
 scene=new THREE.Scene(); scene.background=new THREE.Color(0x87a8c5); scene.fog=new THREE.Fog(0x87a8c5,60,380);
 camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,1000); camera.position.set(0,3.5,9);
 renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight);
@@ -100,7 +93,7 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xcfe8ff,0x2a2a2a,0.9));
 const sun=new THREE.DirectionalLight(0xfff1d6,3.2); sun.position.set(80,120,60); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.camera.left=-220; sun.shadow.camera.right=220; sun.shadow.camera.top=220; sun.shadow.camera.bottom=-220; scene.add(sun);
-composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.25,0.8,0.85));
+composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.22,0.8,0.85));
 const pmrem=new THREE.PMREMGenerator(renderer);
 new RGBELoader().load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr',(hdr)=>{ scene.environment=pmrem.fromEquirectangular(hdr).texture; });
 
@@ -111,119 +104,159 @@ const groundTex=loadTex('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/exampl
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600), new THREE.MeshStandardMaterial({map:groundTex,roughness:1})); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 function road(x,z,w,d){ const r=new THREE.Mesh(new THREE.BoxGeometry(w,0.12,d), new THREE.MeshStandardMaterial({color:0x1e2126,roughness:0.95})); r.position.set(x,0.06,z); scene.add(r); }
 road(0,0,600,16); road(0,0,16,600); road(0,90,600,14);
-
-// Build City per country
-function buildCity(c){
+function buildCity(){
   cityGroup=new THREE.Group(); scene.add(cityGroup);
   for(let x=-150;x<=150;x+=38) for(let z=-150;z<=150;z+=38){
     if(Math.abs(x)<25||Math.abs(z)<25) continue;
     const h=22+Math.random()*65;
-    const b=new THREE.Mesh(new THREE.BoxGeometry(18,h,18), new THREE.MeshStandardMaterial({map:bTex,roughness:0.85}));
-    b.position.set(x,h/2,z); b.castShadow=true; cityGroup.add(b);
-    const top=new THREE.Mesh(new THREE.BoxGeometry(18,1,18), new THREE.MeshStandardMaterial({color:0x1a2a3a,metalness:0.9,roughness:0.1})); top.position.set(x,h+0.5,z); cityGroup.add(top);
+    const b=new THREE.Mesh(new THREE.BoxGeometry(18,h,18), new THREE.MeshStandardMaterial({map:bTex,roughness:0.85})); b.position.set(x,h/2,z); b.castShadow=true; cityGroup.add(b);
   }
 }
-buildCity(COUNTRIES.Lagos);
+buildCity();
 
-// === BOSS HOUSE ===
+// BOSS HOUSE
 bossHouse=new THREE.Group(); bossHouse.position.set(0,0,62); scene.add(bossHouse);
-const mainHouse=new THREE.Mesh(new THREE.BoxGeometry(34,12,22), new THREE.MeshStandardMaterial({map:bTex,roughness:0.7})); mainHouse.position.set(0,6,0); mainHouse.castShadow=true; bossHouse.add(mainHouse);
-const roof=new THREE.Mesh(new THREE.BoxGeometry(36,1.2,24), new THREE.MeshStandardMaterial({color:0x3a1a1a})); roof.position.set(0,12.5,0); bossHouse.add(roof);
+const mainHouse=new THREE.Mesh(new THREE.BoxGeometry(34,12,22), new THREE.MeshStandardMaterial({map:bTex})); mainHouse.position.set(0,6,0); mainHouse.castShadow=true; bossHouse.add(mainHouse);
 const pool=new THREE.Mesh(new THREE.BoxGeometry(14,0.6,7), new THREE.MeshStandardMaterial({color:0x00aaff,metalness:0.9,roughness:0.05})); pool.position.set(16,0.3,-6); bossHouse.add(pool);
-// Shop
 shopObj=new THREE.Group(); shopObj.position.set(-38,0,0); scene.add(shopObj);
 const shopBox=new THREE.Mesh(new THREE.BoxGeometry(20,9,15), new THREE.MeshStandardMaterial({map:bTex})); shopBox.position.y=4.5; shopObj.add(shopBox);
 
-// Labels
 function label(text,color){ const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d'); x.fillStyle=color; x.fillRect(0,0,512,128); x.fillStyle='#fff'; x.font='900 42px Arial'; x.textAlign='center'; x.fillText(text,256,82); const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)})); s.scale.set(7,1.75,1); return s; }
 const hl=label("🏠 BOSS HOUSE","#000"); hl.position.set(0,16,62); scene.add(hl);
 const sl=label("🛒 SHOP - Press E","#ff2d55"); sl.position.set(-38,11,0); scene.add(sl);
 
-// === PEOPLE IN CITY - REAL CROWD ===
+// ===== PEOPLE - 100 PEOPLE, DEM NO GO SHOOT YOU UNLESS YOU SHOOT FIRST =====
 peopleGroup=new THREE.Group(); scene.add(peopleGroup);
-const skinColors=[0x8a5a3a,0x5a3a22,0xd9a88a,0x3a2a1a,0xa87a4a];
-const shirtColors=[0xff2d55,0x00c853,0x1a73e8,0xffd700,0xffffff,0xff6600,0x8a2be2];
-function makePerson(){
+const skinColors=[0x8a5a3a,0x5a3a22,0xd9a88a,0x3a2a1a,0xa87a4a,0x6b4423];
+const shirtColors=[0xff2d55,0x00c853,0x1a73e8,0xffd700,0xffffff,0xff6600,0x8a2be2,0x00bfff,0xff69b4,0x2e8b57];
+function makePerson(isEnemy=false){
   const g=new THREE.Group();
   const shirt=shirtColors[Math.floor(Math.random()*shirtColors.length)];
-  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.35,0.85,4,10), new THREE.MeshStandardMaterial({color:shirt,roughness:0.7})); body.position.y=1.0; g.add(body);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(0.3,14,14), new THREE.MeshStandardMaterial({color:skinColors[Math.floor(Math.random()*skinColors.length)],roughness:0.5})); head.position.y=1.85; g.add(head);
-  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,12,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111})); hair.position.y=1.92; g.add(hair);
-  g.position.set((Math.random()-0.5)*200,0,(Math.random()-0.5)*200);
-  g.userData={speed:0.02+Math.random()*0.04, dir:Math.random()*Math.PI*2, change:0};
-  peopleGroup.add(g); peoples.push(g);
-}
-for(let i=0;i<35;i++) makePerson(); // 35 people for city!
-
-// === MAFIA GUY - YOU ===
-player=new THREE.Group(); player.position.set(0,0,20); scene.add(player);
-const loader=new GLTFLoader();
-loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",(gltf)=>{ avatar=gltf.scene; avatar.scale.set(1.7,1.7,1.7); avatar.traverse(o=>{if(o.isMesh) o.castShadow=true;}); player.add(avatar); });
-// Fallback visible Mafia Guy - Black suit + Gold chain
-const fbBody=new THREE.Mesh(new THREE.CapsuleGeometry(0.42,0.9,6,12), new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.4})); fbBody.position.y=1.05; player.add(fbBody);
-const fbHead=new THREE.Mesh(new THREE.SphereGeometry(0.32,20,20), new THREE.MeshStandardMaterial({color:0x6b4423,roughness:0.5})); fbHead.position.y=1.95; player.add(fbHead);
-const fbHat=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.36,0.22,16), new THREE.MeshStandardMaterial({color:0x000000})); fbHat.position.y=2.2; player.add(fbHat);
-const chain=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,8,20), new THREE.MeshStandardMaterial({color:0xffd700,metalness:1})); chain.position.set(0,1.55,0.25); chain.rotation.x=0.3; player.add(chain);
-const gun=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.14,1.05), new THREE.MeshStandardMaterial({color:0x0a0a0a,metalness:0.95})); gun.position.set(0.35,1.15,0.6); player.add(gun);
-const youLabel=label("👑 MAFIA GUY","#1a73e8"); youLabel.position.set(0,2.9,0); player.add(youLabel);
-
-// === BOSS ===
-boss=new THREE.Group(); boss.position.set(0,0,50); scene.add(boss);
-loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",(gltf)=>{ const b=gltf.scene; b.scale.set(1.7,1.7,1.7); boss.add(b); });
-const bossLabel=label("👑 BOSS","#000"); bossLabel.position.set(0,3.4,0); boss.add(bossLabel);
-
-// === VEHICLES SYSTEM - PLENTY! ===
-function makeVehicle(type,color){
-  const g=new THREE.Group();
-  if(type==='bike'){
-    const body=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.4,2.2), new THREE.MeshStandardMaterial({color,metalness:0.8})); body.position.y=0.7; g.add(body);
-    const wg=new THREE.CylinderGeometry(0.45,0.45,0.2,14); const wm=new THREE.MeshStandardMaterial({color:0x000000});
-    [[0,0.8],[0,-0.8]].forEach(([x,z])=>{ const w=new THREE.Mesh(wg,wm); w.rotation.z=Math.PI/2; w.position.set(x,0.45,z); g.add(w); });
-  } else if(type==='heli'){
-    const body=new THREE.Mesh(new THREE.SphereGeometry(1.2,16,16), new THREE.MeshStandardMaterial({color,metalness:0.7})); body.position.y=1; g.add(body);
-    const rotor=new THREE.Mesh(new THREE.BoxGeometry(4.5,0.08,0.2), new THREE.MeshStandardMaterial({color:0x111111})); rotor.position.y=2; g.add(rotor); g.userData.isHeli=true;
-  } else {
-    const body=new THREE.Mesh(new THREE.BoxGeometry(2.3,0.85,4.8), new THREE.MeshStandardMaterial({color,metalness:0.9,roughness:0.15})); body.position.y=0.75; body.castShadow=true; g.add(body);
-    const cab=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.65,2.3), new THREE.MeshStandardMaterial({color:0x0a0a0a,metalness:1})); cab.position.y=1.45; g.add(cab);
-    const wg=new THREE.CylinderGeometry(0.45,0.45,0.35,14); const wm=new THREE.MeshStandardMaterial({color:0x000000});
-    [[-1.15,1.6],[1.15,1.6],[-1.15,-1.6],[1.15,-1.6]].forEach(([x,z])=>{ const w=new THREE.Mesh(wg,wm); w.rotation.z=Math.PI/2; w.position.set(x,0.45,z); g.add(w); });
-    if(type==='lambo') g.scale.set(1.1,0.85,1.15);
-    if(type==='gwagon') g.scale.set(1.15,1.25,1.1);
-  }
+  // Body with LEGS - not capsule!
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.32,0.55,4,10), new THREE.MeshStandardMaterial({color:shirt,roughness:0.7})); torso.position.y=1.15; g.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.28,14,14), new THREE.MeshStandardMaterial({color:skinColors[Math.floor(Math.random()*skinColors.length)],roughness:0.5})); head.position.y=1.85; g.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.3,12,12,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111})); hair.position.y=1.92; g.add(hair);
+  // LEGS - 2 separate legs wey go walk!
+  const legMat=new THREE.MeshStandardMaterial({color: isEnemy?0x111111:0x222233, roughness:0.8});
+  const legL=new THREE.Group(); legL.position.set(-0.16,0.75,0); const legLMesh=new THREE.Mesh(new THREE.CapsuleGeometry(0.13,0.55,4,8), legMat); legLMesh.position.y=-0.35; legL.add(legLMesh); g.add(legL);
+  const legR=new THREE.Group(); legR.position.set(0.16,0.75,0); const legRMesh=new THREE.Mesh(new THREE.CapsuleGeometry(0.13,0.55,4,8), legMat); legRMesh.position.y=-0.35; legR.add(legRMesh); g.add(legR);
+  // ARMS
+  const armL=new THREE.Group(); armL.position.set(-0.45,1.4,0); const armLMesh=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.45,4,8), new THREE.MeshStandardMaterial({color:shirt})); armLMesh.position.y=-0.3; armL.add(armLMesh); g.add(armL);
+  const armR=new THREE.Group(); armR.position.set(0.45,1.4,0); const armRMesh=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.45,4,8), new THREE.MeshStandardMaterial({color:shirt})); armRMesh.position.y=-0.3; armR.add(armRMesh); g.add(armR);
+  g.position.set((Math.random()-0.5)*220,0,(Math.random()-0.5)*220);
+  g.userData={legL,legR,armL,armR,speed:0.02+Math.random()*0.05,dir:Math.random()*Math.PI*2,change:0,walkPhase:Math.random()*10,isEnemy,angry:false,hp:3};
+  // Shadows
+  g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
   return g;
 }
-car=makeVehicle('gwagon',0xffd700); car.position.set(7,0,46); car.rotation.y=Math.PI/2; scene.add(car); currentVehicle=car;
+for(let i=0;i<100;i++){ const p=makePerson(false); peopleGroup.add(p); peoples.push(p); } // 100 people!
+for(let i=0;i<6;i++){ const e=makePerson(true); e.position.set((Math.random()-0.5)*120,0,(Math.random()-0.5)*120); peopleGroup.add(e); enemies.push({mesh:e,hp:3}); }
+
+// ===== MAFIA GUY - YOU - WITH REAL LEGS & WALK ANIMATION =====
+player=new THREE.Group(); player.position.set(0,0,20); scene.add(player);
+const loader=new GLTFLoader();
+// Real human base - but we build legs on top so e go walk well even if GLB slow
+const suitMat=new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.35,metalness:0.1});
+const skinMat=new THREE.MeshStandardMaterial({color:0x6b4423,roughness:0.5});
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.38,0.6,6,12), suitMat); torso.position.y=1.15; torso.castShadow=true; player.add(torso);
+const pHead=new THREE.Mesh(new THREE.SphereGeometry(0.32,20,20), skinMat); pHead.position.y=1.95; pHead.castShadow=true; player.add(pHead);
+const pHat=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.36,0.22,16), new THREE.MeshStandardMaterial({color:0x000000})); pHat.position.y=2.2; player.add(pHat);
+const chain=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,8,20), new THREE.MeshStandardMaterial({color:0xffd700,metalness:1})); chain.position.set(0,1.55,0.25); chain.rotation.x=0.3; player.add(chain);
+// LEGS - Real legs with joints
+function makeLeg(x){
+  const g=new THREE.Group(); g.position.set(x,0.8,0);
+  const upper=new THREE.Mesh(new THREE.CapsuleGeometry(0.15,0.45,4,8), new THREE.MeshStandardMaterial({color:0x111111})); upper.position.y=-0.25; g.add(upper);
+  const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.12,0.45), new THREE.MeshStandardMaterial({color:0x000000})); shoe.position.set(0,-0.55,0.08); g.add(shoe);
+  return g;
+}
+const legL=makeLeg(-0.18); player.add(legL);
+const legR=makeLeg(0.18); player.add(legR);
+// ARMS
+function makeArm(x){
+  const g=new THREE.Group(); g.position.set(x,1.45,0);
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(0.12,0.5,4,8), suitMat); arm.position.y=-0.32; g.add(arm);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10), skinMat); hand.position.y=-0.65; g.add(hand);
+  return g;
+}
+const armL=makeArm(-0.5); player.add(armL);
+const armR=makeArm(0.5); player.add(armR);
+const gun=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.14,1.05), new THREE.MeshStandardMaterial({color:0x0a0a0a,metalness:0.95})); gun.position.set(0.15,1.1,0.6); armR.add(gun);
+playerParts={legL,legR,armL,armR};
+const youLabel=label("👑 MAFIA GUY","#1a73e8"); youLabel.position.set(0,2.9,0); player.add(youLabel);
+// Try load real GLB on top, but keep legs animation
+loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",(gltf)=>{ const av=gltf.scene; av.scale.set(0.001,0.001,0.001); av.visible=false; player.add(av); });
+
+// BOSS - Real guy too
+boss=new THREE.Group(); boss.position.set(0,0,50); scene.add(boss);
+const bossTorso=new THREE.Mesh(new THREE.CapsuleGeometry(0.4,0.6,6,12), new THREE.MeshStandardMaterial({color:0x000000})); bossTorso.position.y=1.15; boss.add(bossTorso);
+const bossHead=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,16), skinMat); bossHead.position.y=1.95; boss.add(bossHead);
+const bossHat=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.38,0.25,16), new THREE.MeshStandardMaterial({color:0x000000})); bossHat.position.y=2.2; boss.add(bossHat);
+const bossLabel=label("👑 BOSS","#000"); bossLabel.position.set(0,3.4,0); boss.add(bossLabel);
+
+// ===== REAL CAR - NOT BOX! Real shape with curves =====
+function makeRealCar(colorHex, type='gwagon'){
+  const g=new THREE.Group();
+  const bodyMat=new THREE.MeshStandardMaterial({color:colorHex,metalness:0.85,roughness:0.18,envMapIntensity:1.4});
+  const glassMat=new THREE.MeshStandardMaterial({color:0x0a1a2a,metalness:1,roughness:0.05});
+  // Main body - use rounded shape via scaled sphere + box combo for real car look
+  const lower=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.55,4.6), bodyMat); lower.position.y=0.55; lower.castShadow=true; g.add(lower);
+  // Hood slope - front wedge
+  const hood=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.35,1.2), bodyMat); hood.position.set(0,0.85,1.8); hood.rotation.x=-0.15; g.add(hood);
+  // Cabin - real glasshouse
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.85,0.6,2.2), glassMat); cabin.position.y=1.15; g.add(cabin);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.12,2.3), bodyMat); roof.position.y=1.5; g.add(roof);
+  // Front bumper + grille
+  const bumper=new THREE.Mesh(new THREE.BoxGeometry(2.15,0.25,0.3), new THREE.MeshStandardMaterial({color:0x111111,roughness:0.4})); bumper.position.set(0,0.35,2.35); g.add(bumper);
+  const grille=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.25,0.05), new THREE.MeshStandardMaterial({color:0x222222,metalness:0.8})); grille.position.set(0,0.6,2.32); g.add(grille);
+  // Headlights - real round lights
+  const lightMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffcc,emissiveIntensity:1.8});
+  [-0.7,0.7].forEach(x=>{ const l=new THREE.Mesh(new THREE.SphereGeometry(0.16,12,12), lightMat); l.position.set(x,0.65,2.3); g.add(l); });
+  // Taillights
+  const tailMat=new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:0.8});
+  [-0.7,0.7].forEach(x=>{ const t=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.12,0.05), tailMat); t.position.set(x,0.65,-2.32); g.add(t); });
+  // Mirrors
+  [-1.15,1.15].forEach(x=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.15,0.12), bodyMat); m.position.set(x,1.05,0.8); g.add(m); });
+  // Wheels - REAL wheels with rims
+  const tyreGeo=new THREE.CylinderGeometry(0.48,0.48,0.35,20); const tyreMat=new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.9});
+  const rimGeo=new THREE.CylinderGeometry(0.28,0.28,0.36,12); const rimMat=new THREE.MeshStandardMaterial({color:0xcccccc,metalness:1,roughness:0.2});
+  [[-1.05,1.55],[1.05,1.55],[-1.05,-1.55],[1.05,-1.55]].forEach(([x,z])=>{
+    const tyre=new THREE.Mesh(tyreGeo,tyreMat); tyre.rotation.z=Math.PI/2; tyre.position.set(x,0.48,z); tyre.castShadow=true; g.add(tyre);
+    const rim=new THREE.Mesh(rimGeo,rimMat); rim.rotation.z=Math.PI/2; rim.position.set(x,0.48,z); g.add(rim);
+  });
+  // Spoiler for lambo
+  if(type==='lambo'){ const sp=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.08,0.4), bodyMat); sp.position.set(0,1.1,-2.2); g.add(sp); g.scale.set(1.15,0.85,1.1); }
+  if(type==='bike'){
+    g.clear();
+    const bBody=new THREE.Mesh(new THREE.CapsuleGeometry(0.25,1.2,4,8), bodyMat); bBody.rotation.x=Math.PI/2; bBody.position.y=0.7; g.add(bBody);
+    [[0,0.8],[0,-0.8]].forEach(([x,z])=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.2,16), tyreMat); w.rotation.z=Math.PI/2; w.position.set(x,0.45,z); g.add(w); });
+  }
+  if(type==='heli'){
+    g.clear();
+    const bBody=new THREE.Mesh(new THREE.SphereGeometry(1.1,16,16), bodyMat); bBody.position.y=1; g.add(bBody);
+    const rotor=new THREE.Mesh(new THREE.BoxGeometry(4.5,0.08,0.2), new THREE.MeshStandardMaterial({color:0x111111})); rotor.position.y=2.1; g.add(rotor); g.userData.isHeli=true; g.userData.rotor=rotor;
+  }
+  g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
+  return g;
+}
+car=makeRealCar(0xffd700,'gwagon'); car.position.set(7,0,46); car.rotation.y=Math.PI/2; scene.add(car); currentVehicle=car;
 const carLabel=label("🚗 YOUR G-WAGON - Press F","#00c853"); carLabel.position.set(7,3.5,46); scene.add(carLabel);
 
-function spawnVehicle(type,color){
-  const v=makeVehicle(type,color); v.position.copy(player.position).add(new THREE.Vector3(4,0,0)); scene.add(v); myVehicles.push(v); currentVehicle=v;
-  showMsg("✅ New vehicle delivered! Press F to enter!");
-  return v;
+function spawnVehicle(type){
+  const colors={bike:0x111111,taxi:0xffd700,gwagon:0x000000,lambo:0xff2d55,range:0xffffff,heli:0x00c853};
+  const v=makeRealCar(colors[type]||0xffffff,type); v.position.copy(player.position).add(new THREE.Vector3(4,0,0)); scene.add(v); myVehicles.push(v); currentVehicle=v; showMsg("✅ Real car delivered! Press F to enter!"); return v;
 }
-window.buyVehicle=(type,label,color)=>{
+window.buyVehicle=(type)=>{
   const prices={bike:3000,taxi:5000,gwagon:15000,lambo:30000,range:20000,heli:50000};
-  const p=prices[type];
-  if(money<p) return alert("Money no reach! Go do mission for Boss to make money!");
-  money-=p; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString();
-  spawnVehicle(type,color); closeShop();
+  const p=prices[type]; if(money<p) return alert("Money no reach! Go do mission!");
+  money-=p; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); spawnVehicle(type); closeShop();
 };
 window.buy=(t)=>{
-  const p={gun:2000,suit:3000,health:500}[t];
-  if(money<p) return alert("Money no reach!");
-  money-=p; if(t==='health') health=100; if(t==='suit'){ hasSuit=true; showMsg("👑 You now look like real BOSS! Respect +10"); respect+=10; document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; }
+  const p={gun:2000,suit:3000,health:500}[t]; if(money<p) return alert("Money no reach!");
+  money-=p; if(t==='health') health=100; if(t==='suit'){ hasSuit=true; showMsg("👑 You now look like real BOSS!"); respect+=10; document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; }
   document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); document.getElementById('health').style.width=health+"%"; alert("✅ Bought!"); closeShop();
 };
 window.closeShop=()=>document.getElementById('shop').style.display='none';
 
-// Enemies
-function spawnEnemy(){
-  const g=new THREE.Group(); g.position.set((Math.random()-0.5)*120,0,(Math.random()-0.5)*120); scene.add(g);
-  loader.load("https://threejs.org/examples/models/gltf/Soldier.glb",(gl)=>{ const m=gl.scene; m.scale.set(1.5,1.5,1.5); g.add(m); });
-  enemies.push({mesh:g,hp:3});
-}
-for(let i=0;i<4;i++) spawnEnemy();
-
-// Controls
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 let isDown=false,lx=0,ly=0;
@@ -233,16 +266,17 @@ addEventListener('mousemove',e=>{ if(!isDown) return; yaw-=(e.clientX-lx)*0.005;
 addEventListener('click',()=>{ if(document.getElementById('menu').style.display!=='none') return; if(!inCar) shoot(); });
 addEventListener('keydown',e=>{
   if(e.key.toLowerCase()==='e' && player.position.distanceTo(new THREE.Vector3(-38,0,0))<13) document.getElementById('shop').style.display='flex';
-  if(e.key.toLowerCase()==='t'){ const countries=['Lagos','London','NewYork','Dubai']; const next=countries[(countries.indexOf(currentCountry)+1)%4]; travel(next); }
+  if(e.key.toLowerCase()==='t'){ const cs=['Lagos','London','NewYork','Dubai']; const nxt=cs[(cs.indexOf(currentCountry)+1)%4]; travel(nxt); }
   if(e.key.toLowerCase()==='f'){
-    // Find nearest vehicle
-    let nearest=currentVehicle, dist=999;
-    [car,...myVehicles].forEach(v=>{ const d=player.position.distanceTo(v.position); if(d<dist){dist=d; nearest=v;} });
-    if(!inCar && dist<6){ inCar=true; currentVehicle=nearest; showMsg("🚗 You enter vehicle! WASD to drive"); }
+    let nearest=currentVehicle, dist=999; [car,...myVehicles].forEach(v=>{ const d=player.position.distanceTo(v.position); if(d<dist){dist=d; nearest=v;} });
+    if(!inCar && dist<6){ inCar=true; currentVehicle=nearest; showMsg("🚗 You enter real car! WASD to drive"); }
     else if(inCar){ inCar=false; player.position.copy(currentVehicle.position).add(new THREE.Vector3(3,0,0)); }
   }
 });
 function shoot(){
+  // When you shoot, people wey dey near go become ANGRY - but before that dem no go shoot you!
+  peoples.forEach(p=>{ if(p.position.distanceTo(player.position)<15) p.userData.angry=true; });
+  enemies.forEach(en=>{ en.mesh.userData.angry=true; });
   try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=120; o.type='square'; g.gain.setValueAtTime(0.2,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.12); o.start(); o.stop(ctx.currentTime+0.12);}catch(e){}
   const dir=new THREE.Vector3(0,0,-1).applyEuler(new THREE.Euler(pitch,yaw,0));
   const b=new THREE.Mesh(new THREE.SphereGeometry(0.09,8,8), new THREE.MeshBasicMaterial({color:0xffff00})); b.position.copy(player.position).add(new THREE.Vector3(0,1.4,0)); b.userData.dir=dir; scene.add(b); bullets.push(b);
@@ -253,44 +287,59 @@ function animate(){
   if(document.getElementById('menu').style.display!=='none'){ composer.render(); return; }
   const speed=keys['shift']?0.28:0.15;
   const fwd=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)); const rgt=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  isWalking=false;
   if(inCar && currentVehicle){
     const v=currentVehicle; const isHeli=v.userData.isHeli;
     if(keys['w']) v.position.add(fwd.clone().multiplyScalar(isHeli?0.6:0.45));
     if(keys['s']) v.position.add(fwd.clone().multiplyScalar(-0.32));
     if(keys['a']) v.rotation.y+=0.05; if(keys['d']) v.rotation.y-=0.05;
     if(isHeli && keys[' ']) v.position.y+=0.2; if(isHeli) v.position.y=Math.max(0,v.position.y-0.02);
+    if(v.userData.rotor) v.userData.rotor.rotation.y+=0.4;
+    // Wheels spin for real car!
+    v.children.forEach(c=>{ if(c.geometry && c.geometry.type==='CylinderGeometry' && c.position.y===0.48) c.rotation.x+=0.3; });
     yaw=v.rotation.y+Math.PI/2; player.position.copy(v.position); player.visible=false;
   } else {
     player.visible=true;
-    if(keys['w']) player.position.add(fwd.clone().multiplyScalar(speed));
-    if(keys['s']) player.position.add(fwd.clone().multiplyScalar(-speed));
-    if(keys['a']) player.position.add(rgt.clone().multiplyScalar(speed));
-    if(keys['d']) player.position.add(rgt.clone().multiplyScalar(-speed));
+    if(keys['w']) { player.position.add(fwd.clone().multiplyScalar(speed)); isWalking=true; }
+    if(keys['s']) { player.position.add(fwd.clone().multiplyScalar(-speed)); isWalking=true; }
+    if(keys['a']) { player.position.add(rgt.clone().multiplyScalar(speed)); isWalking=true; }
+    if(keys['d']) { player.position.add(rgt.clone().multiplyScalar(-speed)); isWalking=true; }
     player.rotation.y=yaw+Math.PI;
-    if(keys['w']||keys['a']||keys['s']||keys['d']) player.position.y=Math.abs(Math.sin(Date.now()*0.012))*0.05; else player.position.y=0;
     if(keys[' '] && !jumping){ velY=0.22; jumping=true; }
     if(jumping){ player.position.y+=velY; velY-=0.012; if(player.position.y<=0){player.position.y=0; jumping=false;} }
   }
-  // PEOPLE - Waka, talk, run when shoot
+  // WALK ANIMATION - LEGS & ARMS MOVE LIKE REAL PERSON
+  if(isWalking){ walkTime+=0.18; const s=Math.sin(walkTime); playerParts.legL.rotation.x=s*0.7; playerParts.legR.rotation.x=-s*0.7; playerParts.armL.rotation.x=-s*0.5; playerParts.armR.rotation.x=s*0.5; player.position.y=Math.abs(Math.sin(walkTime))*0.04; }
+  else { playerParts.legL.rotation.x*=0.8; playerParts.legR.rotation.x*=0.8; playerParts.armL.rotation.x*=0.8; playerParts.armR.rotation.x*=0.8; player.position.y=0; }
+
+  // PEOPLE - 100 people waka, with legs walking too!
   peoples.forEach(p=>{
-    p.userData.change++;
-    if(p.userData.change>200){ p.userData.dir=Math.random()*Math.PI*2; p.userData.change=0; }
-    p.position.x+=Math.sin(p.userData.dir)*p.userData.speed;
-    p.position.z+=Math.cos(p.userData.dir)*p.userData.speed;
-    p.rotation.y=p.userData.dir;
-    if(Math.abs(p.position.x)>180) p.position.x=0; if(Math.abs(p.position.z)>180) p.position.z=0;
-    // Run away if player shoot near
-    if(bullets.length>0 && p.position.distanceTo(player.position)<10){ p.position.add(p.position.clone().sub(player.position).normalize().multiplyScalar(0.15)); }
+    const u=p.userData; u.change++;
+    if(u.change>250){ u.dir=Math.random()*Math.PI*2; u.change=0; }
+    p.position.x+=Math.sin(u.dir)*u.speed; p.position.z+=Math.cos(u.dir)*u.speed;
+    p.rotation.y=u.dir;
+    u.walkPhase+=0.15; u.legL.rotation.x=Math.sin(u.walkPhase)*0.6; u.legR.rotation.x=-Math.sin(u.walkPhase)*0.6; u.armL.rotation.x=-Math.sin(u.walkPhase)*0.4; u.armR.rotation.x=Math.sin(u.walkPhase)*0.4;
+    if(Math.abs(p.position.x)>200) p.position.x=0; if(Math.abs(p.position.z)>200) p.position.z=0;
+    // If angry (you shot), dem go run away or chase - but dem no go shoot unless you shoot first!
+    if(u.angry){ p.position.add(p.position.clone().sub(player.position).normalize().multiplyScalar(0.08)); }
   });
   // BOSS MISSION
-  if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===0){ showMsg("👑 BOSS: Welcome my boy! You wan be Mafia? Go SHOP buy Boss Suit, I go give you ₦10,000 + G-Wagon!"); missionStep=1; document.getElementById('missionTxt').innerText="🎯 Go SHOP - Buy Boss Suit"; }
-  else if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===1 && hasSuit){ showMsg("👑 BOSS: You look like BOSS now! Take ₦10,000! Now travel to Dubai, go make money there! Press T or click Dubai!"); money+=10000; respect+=20; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; missionStep=2; document.getElementById('missionTxt').innerText="🎯 Travel to Dubai - Press T"; }
+  if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===0){ showMsg("👑 BOSS: Welcome! Buy Boss Suit for Shop, I go give you ₦10,000!"); missionStep=1; document.getElementById('missionTxt').innerText="🎯 Go SHOP - Buy Boss Suit"; }
+  else if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===1 && hasSuit){ showMsg("👑 BOSS: You look like BOSS! Take ₦10,000! Travel to Dubai!"); money+=10000; respect+=20; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; missionStep=2; }
 
   const camDist=inCar?9:8;
   camera.position.set(player.position.x+Math.sin(yaw)*camDist, 3.6+pitch*4, player.position.z+Math.cos(yaw)*camDist);
   camera.lookAt(player.position.x,1.6,player.position.z);
-  bullets.forEach((b,i)=>{ b.position.add(b.userData.dir.clone().multiplyScalar(1.6)); enemies.forEach((en,ei)=>{ if(b.position.distanceTo(en.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){ en.hp--; scene.remove(b); bullets.splice(i,1); if(en.hp<=0){ scene.remove(en.mesh); enemies.splice(ei,1); money+=2000; respect+=5; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; showMsg("💰 +₦2,000 + Respect! Enemy down!"); setTimeout(spawnEnemy,1200); } } }); if(b.position.length()>300){ scene.remove(b); bullets.splice(i,1);} });
-  enemies.forEach(en=>{ const d=player.position.clone().sub(en.mesh.position); d.y=0; d.normalize(); en.mesh.position.add(d.multiplyScalar(0.05)); en.mesh.lookAt(player.position.x,0,player.position.z); if(en.mesh.position.distanceTo(player.position)<2){ health-=0.4; document.getElementById('health').style.width=health+"%"; if(health<=0){ alert("You die!"); location.reload(); } } });
+  bullets.forEach((b,i)=>{ b.position.add(b.userData.dir.clone().multiplyScalar(1.6));
+    enemies.forEach((en,ei)=>{ if(b.position.distanceTo(en.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){ en.hp--; scene.remove(b); bullets.splice(i,1); if(en.hp<=0){ scene.remove(en.mesh); enemies.splice(ei,1); money+=2000; respect+=5; document.getElementById('moneyTxt').innerText="💰 ₦"+money.toLocaleString(); document.getElementById('respectTxt').innerText="⭐ Respect: "+respect; showMsg("💰 +₦2,000! Enemy down!"); } } });
+    if(b.position.length()>300){ scene.remove(b); bullets.splice(i,1);} });
+  // Enemies - ONLY attack if you shoot first! (angry = true)
+  enemies.forEach(en=>{
+    const u=en.mesh.userData;
+    if(!u.angry) return; // Peaceful before you shoot!
+    const d=player.position.clone().sub(en.mesh.position); d.y=0; d.normalize(); en.mesh.position.add(d.multiplyScalar(0.05)); en.mesh.lookAt(player.position.x,0,player.position.z);
+    if(en.mesh.position.distanceTo(player.position)<2){ health-=0.4; document.getElementById('health').style.width=health+"%"; if(health<=0){ alert("You die!"); location.reload(); } }
+  });
   boss.position.y=Math.sin(Date.now()*0.002)*0.05;
   composer.render();
 }
