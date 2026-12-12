@@ -2,70 +2,60 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MAFIA LIFE - ALL JOINED</title>
+<title>MAFIA LIFE - ACTION GAME</title>
 <style>
   body{margin:0;overflow:hidden;background:#000;font-family:Arial;touch-action:none;user-select:none}
-  #avatarSelect{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600');background-size:cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:200;text-align:center;padding:15px;overflow-y:auto}
-  #avatarSelect h1{font-size:38px;margin:5px} #avatarSelect h1 span{color:#7dd956}
-  .avatarCard{width:320px;background:#1a1a1a;border:3px solid #333;border-radius:16px;padding:12px;margin:8px;cursor:pointer;text-align:left}
-  .avatarCard.active{border-color:#7dd956;background:#222}
-  .avatarCard b{font-size:16px} .avatarCard p{font-size:12px;color:#aaa;margin:4px 0}
-  .bigBtn{width:320px;padding:16px;margin:7px;border:none;border-radius:10px;font-size:18px;font-weight:900;cursor:pointer}
-  #menu{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:100;text-align:center}
-  #hudTopRight{position:fixed;top:12px;right:12px;color:#fff;text-align:right;z-index:10;text-shadow:0 2px 0 #000;font-weight:900}
-  #wanted{font-size:24px;color:#ffd700} #money{font-size:22px;color:#7dd956}
+  #menu{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600');background-size:cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:100;text-align:center;padding:15px}
+  #menu h1{font-size:64px;margin:0;letter-spacing:5px;text-shadow:0 4px 0 #000} #menu h1 span{color:#ff2d55}
+  #menu p{color:#ddd}
+  .bigBtn{width:320px;padding:16px;margin:7px;border:none;border-radius:6px;font-size:18px;font-weight:900;cursor:pointer}
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+  #hudTopRight{position:fixed;top:12px;right:12px;color:#fff;text-align:right;text-shadow:0 2px 0 #000;font-weight:900;z-index:10}
+  #wanted{font-size:22px;color:#ffd700} #money{font-size:22px;color:#7dd956}
+  #crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:22px;z-index:10;text-shadow:0 0 5px #000;display:none}
   #hudBottomLeft{position:fixed;bottom:12px;left:12px;z-index:10;display:flex;align-items:flex-end;gap:10px}
-  #minimapGTA{width:140px;height:140px;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#2a4a6a} #minimapGTA canvas{width:100%;height:100%}
-  #fullMapBtn{position:fixed;top:90px;right:12px;z-index:25;padding:9px 12px;border-radius:20px;border:none;background:#fff;font-weight:900;cursor:pointer;display:none}
-  #fullMap{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:60;color:#fff;padding:15px}
-  #fullMap canvas{border:3px solid #fff;border-radius:12px;max-width:92vw;max-height:68vh}
-  .barWrap{width:150px;height:12px;background:rgba(0,0,0,.6);border:2px solid #000;border-radius:4px;overflow:hidden;margin:3px 0} .barFill{height:100%}
-  #msg{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;display:none;text-align:center;font-weight:700;max-width:92%;font-size:14px}
-  #centerMsg{position:fixed;top:42%;left:50%;transform:translateX(-50%);color:#fff;font-size:30px;font-weight:900;text-shadow:0 3px 0 #000;z-index:20;display:none}
-  #shop,#phone,#tattooUI,#carUI,#weaponUI{position:fixed;inset:0;background:rgba(0,0,0,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;overflow-y:auto;padding:16px}
-  #shop button,#phone button,#tattooUI button,#carUI button,#weaponUI button{padding:12px 16px;margin:5px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;width:310px;font-size:15px}
-  #joyBase{position:fixed;bottom:150px;left:18px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);z-index:25;display:none}
-  #joyKnob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85)}
+  #minimap{width:130px;height:130px;border-radius:50%;border:3px solid #fff;overflow:hidden;background:#0a1a2a} #minimap canvas{width:100%;height:100%}
+  .barWrap{width:160px;height:12px;background:rgba(0,0,0,.7);border:2px solid #000;border-radius:4px;overflow:hidden;margin:3px 0} .barFill{height:100%}
+  #ammo{position:fixed;bottom:16px;right:16px;color:#fff;text-align:right;z-index:10;font-weight:900;text-shadow:0 2px 0 #000}
+  #ammo b{font-size:28px}
+  #msg{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;display:none;text-align:center;font-weight:700;border-left:4px solid #ff2d55;max-width:92%}
+  #centerMsg{position:fixed;top:42%;left:50%;transform:translateX(-50%);color:#fff;font-size:32px;font-weight:900;text-shadow:0 3px 0 #000;z-index:20;display:none;text-align:center}
+  #shop,#phone,#tattooUI,#carUI,#weaponUI,#avatarUI{position:fixed;inset:0;background:rgba(0,0,0,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;overflow-y:auto;padding:16px}
+  #shop button,#phone button,#tattooUI button,#carUI button,#weaponUI button,#avatarUI button{padding:12px 16px;margin:5px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;width:310px;font-size:15px}
+  #joyBase{position:fixed;bottom:150px;left:18px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);z-index:25;display:none}
+  #joyKnob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9)}
   #rightControls{position:fixed;bottom:14px;right:12px;z-index:25;display:none;flex-direction:column;align-items:flex-end;gap:8px}
-  .touchBtn{border:none;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
-  #shootBtn{width:84px;height:84px;background:#ff2d55;font-size:24px;border:3px solid #fff}
-  #jumpBtn{width:58px;height:58px;background:#1a73e8;font-size:12px} #carBtn{width:58px;height:58px;background:#ffd700;color:#000;font-size:11px} #interactBtn{width:58px;height:58px;background:#00c853;font-size:12px} #runBtn{width:52px;height:52px;background:#333;font-size:11px}
-  #topButtons{position:fixed;top:125px;right:12px;z-index:25;display:none;flex-direction:column;gap:8px}
+  .touchBtn{border:none;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+  #shootBtn{width:88px;height:88px;background:#ff2d55;font-size:26px;border:3px solid #fff}
+  #aimBtn{width:58px;height:58px;background:#222;font-size:11px} #jumpBtn{width:58px;height:58px;background:#1a73e8;font-size:12px} #carBtn{width:58px;height:58px;background:#ffd700;color:#000;font-size:11px} #crouchBtn{width:58px;height:58px;background:#333;font-size:11px}
+  #topButtons{position:fixed;top:90px;right:12px;z-index:25;display:none;flex-direction:column;gap:8px}
   #topButtons button{padding:9px 12px;border-radius:20px;border:none;font-weight:900;font-size:12px;cursor:pointer}
   #weaponBar{position:fixed;bottom:150px;right:12px;z-index:25;display:none;gap:6px;flex-direction:column}
   #weaponBar button{padding:8px 10px;border-radius:20px;border:2px solid #fff;background:rgba(0,0,0,.7);color:#fff;font-weight:900;font-size:12px;cursor:pointer}
-  #weaponBar button.active{background:#ffd700;color:#000}
-  #carBar{position:fixed;top:160px;left:12px;z-index:25;display:none;gap:6px;flex-direction:column}
+  #weaponBar button.active{background:#ff2d55;color:#fff}
+  #carBar{position:fixed;top:150px;left:12px;z-index:25;display:none;gap:6px;flex-direction:column}
   #carBar button{padding:8px 10px;border-radius:20px;border:2px solid #fff;background:rgba(0,0,0,.7);color:#fff;font-weight:900;font-size:12px;cursor:pointer}
   #carBar button.active{background:#7dd956;color:#000}
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.6) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="avatarSelect">
-  <h1>CHOOSE YOUR <span>GUY</span></h1><p>Pick one — Tattoo, CJ, Michael, GTA 6, Leather, Lucia, White Suit</p>
-  <div class="avatarCard active" id="card-tattoo" onclick="pickAvatar('tattoo')"><b>💀 1. TATTOO BOSS (Your Main!)</b><p>Beige shirt + White singlet + Full tattoo both arms + Short black hair</p></div>
-  <div class="avatarCard" id="card-cj" onclick="pickAvatar('cj')"><b>🧢 2. CJ - San Andreas</b><p>White singlet + Blue jeans + Brown belt</p></div>
-  <div class="avatarCard" id="card-michael" onclick="pickAvatar('michael')"><b>👔 3. MICHAEL</b><p>Grey suit + White shirt</p></div>
-  <div class="avatarCard" id="card-gta6guy" onclick="pickAvatar('gta6guy')"><b>😎 4. GTA 6 GUY</b><p>Green jacket + Sunglasses + Beard</p></div>
-  <div class="avatarCard" id="card-leather" onclick="pickAvatar('leather')"><b>🧥 5. LEATHER + BANDANA</b><p>Black leather + Red bandana</p></div>
-  <div class="avatarCard" id="card-girl" onclick="pickAvatar('girl')"><b>👩 6. LUCIA GIRL</b><p>Ponytail + Black top + Gun + Tattoo</p></div>
-  <div class="avatarCard" id="card-whitesuit" onclick="pickAvatar('whitesuit')"><b>🤍 7. WHITE SUIT BOSS</b><p>White suit + Rich</p></div>
-  <button class="bigBtn" style="background:#7dd956" onclick="confirmAvatar()">▶ START GAME WITH THIS GUY</button>
-</div>
-<div id="menu"><h1>MAFIA <span>LIFE</span></h1><p id="menuAvatar">Avatar: Tattoo Boss • 6 Cars • Tattoo • GTA Map • Police</p>
-  <button class="bigBtn" style="background:#7dd956" onclick="startGame('mission')">▶ STORY MODE</button>
+<div id="vignette"></div>
+<div id="menu"><h1>MAFIA <span>ACTION</span></h1><p>REAL ACTION GAME • NO CARTOON • REAL HERO</p>
+  <button class="bigBtn" style="background:#ff2d55;color:#fff" onclick="startGame('mission')">▶ PLAY ACTION</button>
   <button class="bigBtn" style="background:#fff" onclick="startGame('free')">🌆 FREE MODE</button>
+  <p style="font-size:13px">Left Analog Move • Hold 🔫 Shoot • AIM to Zoom • Crouch for Cover</p>
 </div>
-<div id="hudTopRight"><div id="wanted">☆☆☆☆☆</div><div id="money">$50,000</div><div id="loc">Grove St, Los Santos</div><div id="time" style="font-size:12px">18:32</div></div>
-<div id="hudBottomLeft"><div id="minimapGTA"><canvas id="mapCanvas" width="140" height="140"></canvas></div><div><div style="font-size:11px;font-weight:900">HEALTH</div><div class="barWrap"><div id="healthBar" class="barFill" style="width:100%;background:#7dd956"></div></div><div style="font-size:11px;font-weight:900">ARMOR</div><div class="barWrap"><div id="armorBar" class="barFill" style="width:0%;background:#9ad6ff"></div></div><div style="font-size:11px;font-weight:900">⭐ <span id="respectTxt">0</span> • 👤 <span id="avatarTxt">Tattoo Boss</span> • 🚗 <span id="carTxt">Green Racer #62</span></div></div></div>
-<button id="fullMapBtn" onclick="openFullMap()">🗺️ FULL MAP</button>
+<div id="hudTopRight"><div id="wanted">☆☆☆☆☆</div><div id="money">$50,000</div><div id="loc">Grove St, Los Santos</div></div>
+<div id="crosshair">✚</div>
+<div id="hudBottomLeft"><div id="minimap"><canvas id="mapCanvas" width="130" height="130"></canvas></div><div><div style="font-size:11px;font-weight:900">HEALTH</div><div class="barWrap"><div id="healthBar" class="barFill" style="width:100%;background:#ff2d55"></div></div><div style="font-size:11px;font-weight:900">ARMOR</div><div class="barWrap"><div id="armorBar" class="barFill" style="width:0%;background:#9ad6ff"></div></div><div style="font-size:11px;font-weight:900">👤 <span id="avatarTxt">Tattoo Boss</span> • 🚗 <span id="carTxt">#62 Racer</span></div></div></div>
+<div id="ammo"><div style="font-size:12px">🔫 <span id="weaponTxt">Rifle</span></div><b id="ammoTxt">30</b> / ∞<br><span style="font-size:11px">Tap RELOAD</span></div>
 <div id="msg"></div><div id="centerMsg">WASTED</div>
-<div id="fullMap"><h2>🗺️ LOS SANTOS MAP</h2><canvas id="fullMapCanvas" width="360" height="480"></canvas><p style="font-size:13px;text-align:center">🟡 You • 🔵 Airport • 🟢 Mansion • 🔴 Shop • 🔵 Police • 🏥 Hospital<br>Red = Highway round island • Blue = City roads</p><p id="mapLoc">You dey: Grove St</p><button onclick="closeFullMap()" style="padding:12px 20px;border:none;border-radius:10px;font-weight:900;background:#fff;width:300px">Close Map</button></div>
 <div id="joyBase"><div id="joyKnob"></div></div>
 <div id="rightControls">
-  <div style="display:flex;gap:8px"><button id="jumpBtn" class="touchBtn" ontouchstart="pressJump(event)">JUMP</button><button id="interactBtn" class="touchBtn" ontouchstart="pressInteract(event)">E / USE</button></div>
-  <div style="display:flex;gap:8px;align-items:flex-end"><button id="carBtn" class="touchBtn" ontouchstart="pressCar(event)">F<br>CAR</button><button id="runBtn" class="touchBtn" ontouchstart="toggleRun(event)">RUN</button><button id="shootBtn" class="touchBtn" ontouchstart="startShoot(event)" ontouchend="stopShoot(event)">🔫</button></div>
+  <div style="display:flex;gap:8px"><button id="aimBtn" class="touchBtn" ontouchstart="toggleAim(event)" onmousedown="toggleAim(event)">AIM</button><button id="jumpBtn" class="touchBtn" ontouchstart="pressJump(event)">JUMP</button><button id="crouchBtn" class="touchBtn" ontouchstart="toggleCrouch(event)">CROUCH</button></div>
+  <div style="display:flex;gap:8px;align-items:flex-end"><button id="carBtn" class="touchBtn" ontouchstart="pressCar(event)">CAR</button><button id="shootBtn" class="touchBtn" ontouchstart="startShoot(event)" ontouchend="stopShoot(event)" onmousedown="startShoot(event)" onmouseup="stopShoot(event)">🔫</button></div>
 </div>
 <div id="carBar">
   <button id="cRacer" class="active" onclick="selectCar('racer')">🟢 #62 Racer</button>
@@ -76,47 +66,31 @@
   <button id="cWhite" onclick="selectCar('white')">⚪ White + Red</button>
 </div>
 <div id="weaponBar">
-  <button id="wPistol" class="active" onclick="selectWeapon('Pistol')">🔫 Pistol</button>
-  <button id="wRifle" onclick="selectWeapon('Rifle')">🔫 Rifle</button>
+  <button id="wPistol" onclick="selectWeapon('Pistol')">🔫 Pistol</button>
+  <button id="wRifle" class="active" onclick="selectWeapon('Rifle')">🔫 Rifle</button>
   <button id="wShotgun" onclick="selectWeapon('Shotgun')">💥 Shotgun</button>
   <button id="wSMG" onclick="selectWeapon('SMG')">⚡ SMG</button>
   <button id="wSniper" onclick="selectWeapon('Sniper')">🎯 Sniper</button>
 </div>
 <div id="topButtons">
   <button onclick="openPanel('phone')" style="background:#fff">📱 Phone</button>
-  <button onclick="openPanel('carUI')" style="background:#7dd956">🚗 Cars</button>
+  <button onclick="openPanel('avatarUI')" style="background:#ffd700">👤 Hero</button>
   <button onclick="openPanel('tattooUI')" style="background:#111;color:#fff">💀 Tattoo</button>
+  <button onclick="openPanel('carUI')" style="background:#7dd956">🚗 Cars</button>
   <button onclick="openPanel('weaponUI')" style="background:#ff2d55;color:#fff">🔫 Weapons</button>
-  <button onclick="openFullMap()" style="background:#1a73e8;color:#fff">🗺️ Map</button>
-  <button onclick="backToAvatar()" style="background:#ffd700">👤 Change Guy</button>
 </div>
-<div id="tattooUI"><h2>💀 TATTOO SHOP</h2>
-  <button onclick="addTattoo('full')" style="background:#00c853;color:#fff">🔥 FULL SLEEVE Both Arms - $3,000</button>
-  <button onclick="addTattoo('dragon')" style="background:#ff2d55;color:#fff">🐉 Dragon Arm - $1,000</button>
-  <button onclick="addTattoo('skull')" style="background:#111;color:#fff">💀 Skull Chest - $1,200</button>
-  <button onclick="addTattoo('mafia')" style="background:#1a73e8;color:#fff">♠️ MAFIA Arm - $1,500</button>
-  <button onclick="removeTattoo()" style="background:#333;color:#fff">❌ Remove All</button>
-  <button onclick="closeAll()" style="background:#fff">Done</button>
-</div>
-<div id="carUI"><h2>🚗 YOUR 6 CARS - BIG</h2>
-  <button onclick="selectCar('racer');closeAll()" style="background:#2a7a2a;color:#fff">🟢 #62 Green + Yellow Racer - $40,000</button>
-  <button onclick="selectCar('blue');closeAll()" style="background:#5ab0ff">🔵 Light Blue Sports - $30,000</button>
-  <button onclick="selectCar('bugatti');closeAll()" style="background:#1a4aff;color:#fff">🔵 Dark Blue Bugatti - $60,000</button>
-  <button onclick="selectCar('grey');closeAll()" style="background:#888">⚪ Grey Convertible - $25,000</button>
-  <button onclick="selectCar('classic');closeAll()" style="background:#111;color:#fff">⚫ Black Classic - $20,000</button>
-  <button onclick="selectCar('white');closeAll()" style="background:#fff">⚪ White + Red Stripes - $55,000</button>
+<div id="avatarUI"><h2>👤 CHOOSE YOUR HERO - ACTION LOOK</h2>
+  <button onclick="pickAvatar('tattoo');closeAll()" style="background:#d9c9a0">💀 Tattoo Boss - Beige + Tattoo Sleeve</button>
+  <button onclick="pickAvatar('cj');closeAll()" style="background:#fff">🧢 CJ - White Singlet + Jeans</button>
+  <button onclick="pickAvatar('michael');closeAll()" style="background:#aaa">👔 Michael - Grey Suit</button>
+  <button onclick="pickAvatar('tactical');closeAll()" style="background:#222;color:#fff">🎖️ TACTICAL - Black Vest + Cargo (NEW! Best for Action!)</button>
+  <button onclick="pickAvatar('girl');closeAll()" style="background:#ff69b4">👩 Lucia - Girl Boss</button>
   <button onclick="closeAll()" style="background:#333;color:#fff">Close</button>
 </div>
-<div id="weaponUI"><h2>🔫 WEAPONS - Appear for Hand</h2>
-  <button onclick="buyWeapon('Pistol')" style="background:#fff">🔫 Pistol - $500</button>
-  <button onclick="buyWeapon('Rifle')" style="background:#ff2d55;color:#fff">🔫 Rifle - $2,500</button>
-  <button onclick="buyWeapon('Shotgun')" style="background:#ff9500">💥 Shotgun - $2,000</button>
-  <button onclick="buyWeapon('SMG')" style="background:#1a73e8;color:#fff">⚡ SMG - $1,800</button>
-  <button onclick="buyWeapon('Sniper')" style="background:#333;color:#fff">🎯 Sniper - $4,000</button>
-  <button onclick="closeAll()" style="background:#333;color:#fff">Close</button>
-</div>
-<div id="phone"><h2>📱 Phone</h2><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px">❤️ <b id="phoneHealth">100</b> • 🛡️ <b id="phoneArmor">0</b><br>💰 <b id="phoneMoney">$50,000</b> • ⭐ <b id="phoneWanted">0</b> • 👤 <b id="phoneAvatar">Tattoo Boss</b> • 🚗 <b id="phoneCar">Green Racer</b></div><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px;margin-top:8px"><button onclick="heal()" style="background:#ff2d55;color:#fff;width:100%;padding:10px;border:none;border-radius:8px;font-weight:900">🏥 Heal - $1,000</button></div><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px;margin-top:8px"><button onclick="loseWanted()" style="background:#1a73e8;color:#fff;width:100%;padding:10px;border:none;border-radius:8px;font-weight:900">🚔 Bribe Police - $3,000</button></div><button onclick="closeAll()" style="background:#333;color:#fff;padding:12px;width:300px;border:none;border-radius:10px;margin-top:8px;font-weight:900">Close</button></div>
-<div id="shop"><h2>🛒 SHOP</h2><p id="shopMoney">$50,000</p><button onclick="closeAll()" style="background:#333;color:#fff">Close</button></div>
+<div id="tattooUI"><h2>💀 TATTOO</h2><button onclick="addTattoo('full')" style="background:#00c853;color:#fff">🔥 FULL SLEEVE - $3,000</button><button onclick="addTattoo('dragon')" style="background:#ff2d55;color:#fff">🐉 Dragon - $1,000</button><button onclick="removeTattoo()" style="background:#333;color:#fff">❌ Remove</button><button onclick="closeAll()" style="background:#fff">Done</button></div>
+<div id="carUI"><h2>🚗 YOUR 6 BIG CARS</h2><button onclick="selectCar('racer');closeAll()" style="background:#2a7a2a;color:#fff">🟢 #62 Racer</button><button onclick="selectCar('blue');closeAll()" style="background:#5ab0ff">🔵 Light Blue</button><button onclick="selectCar('bugatti');closeAll()" style="background:#1a4aff;color:#fff">🔵 Bugatti</button><button onclick="selectCar('grey');closeAll()" style="background:#888">⚪ Grey Conv.</button><button onclick="selectCar('classic');closeAll()" style="background:#111;color:#fff">⚫ Black Classic</button><button onclick="selectCar('white');closeAll()" style="background:#fff">⚪ White + Red</button><button onclick="closeAll()" style="background:#333;color:#fff">Close</button></div>
+<div id="weaponUI"><h2>🔫 WEAPONS</h2><button onclick="buyWeapon('Pistol')" style="background:#fff">🔫 Pistol</button><button onclick="buyWeapon('Rifle')" style="background:#ff2d55;color:#fff">🔫 Rifle - Best Action</button><button onclick="buyWeapon('Shotgun')" style="background:#ff9500">💥 Shotgun</button><button onclick="buyWeapon('SMG')" style="background:#1a73e8;color:#fff">⚡ SMG</button><button onclick="buyWeapon('Sniper')" style="background:#333;color:#fff">🎯 Sniper</button><button onclick="closeAll()" style="background:#333;color:#fff">Close</button></div>
+<div id="phone"><h2>📱 Phone</h2><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px">❤️ <b id="phoneHealth">100</b> • 🛡️ <b id="phoneArmor">0</b><br>💰 <b id="phoneMoney">$50,000</b></div><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px;margin-top:8px"><button onclick="heal()" style="background:#ff2d55;color:#fff;width:100%;padding:10px;border:none;border-radius:8px;font-weight:900">🏥 Heal - $1,000</button></div><div style="background:#1a1a1a;padding:12px;border-radius:12px;width:300px;margin-top:8px"><button onclick="loseWanted()" style="background:#1a73e8;color:#fff;width:100%;padding:10px;border:none;border-radius:8px;font-weight:900">🚔 Bribe Police - $3,000</button></div><button onclick="closeAll()" style="background:#333;color:#fff;padding:12px;width:300px;border:none;border-radius:10px;margin-top:8px;font-weight:900">Close</button></div>
 
 <script type="module">
 import * as THREE from "three";
@@ -125,71 +99,86 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 let scene,camera,renderer,composer,player,boss,car,airplane;
-let bullets=[],enemies=[],peoples=[],myVehicles=[],trafficCars=[],trafficLights=[],policeCars=[],policeOfficers=[];
-let money=50000,health=100,armor=0,mode='free',inCar=false,yaw=0,pitch=0.25,missionStep=0,currentCountry='NewYork',respect=0,currentVehicle=null,playerParts={},isWalking=false,walkTime=0,wanted=0;
-let playerVel=new THREE.Vector3(), carSpeed=0;
-let currentWeapon='Pistol', ownedWeapons=['Pistol'], isShooting=false, isRunning=false, gunGroup=null, joyX=0, joyY=0, currentCarType='racer', selectedAvatar='tattoo', tattooGroup=null;
+let bullets=[],enemies=[],peoples=[],trafficCars=[],trafficLights=[],policeCars=[],policeOfficers=[];
+let money=50000,health=100,armor=0,mode='free',inCar=false,yaw=0,pitch=0.25,missionStep=0,respect=0,currentVehicle=null,playerParts={},isWalking=false,walkTime=0,wanted=0;
+let playerVel=new THREE.Vector3(), carSpeed=0, ammo=30, isAiming=false, isCrouching=false;
+let currentWeapon='Rifle', ownedWeapons=['Pistol','Rifle'], isShooting=false, isRunning=true, gunGroup=null, gunMuzzle=null, joyX=0, joyY=0, currentCarType='racer', selectedAvatar='tattoo', tattooGroup=null;
 function showMsg(t){ const m=document.getElementById('msg'); m.innerText=t; m.style.display='block'; setTimeout(()=>m.style.display='none',3500); }
 function showCenter(t){ const m=document.getElementById('centerMsg'); m.innerText=t; m.style.display='block'; setTimeout(()=>m.style.display='none',2500); }
 function updateHUD(){
   document.getElementById('money').innerText='$'+money.toLocaleString();
   document.getElementById('healthBar').style.width=health+'%';
   document.getElementById('armorBar').style.width=armor+'%';
-  document.getElementById('respectTxt').innerText=respect;
-  const names={tattoo:'Tattoo Boss',cj:'CJ',michael:'Michael',gta6guy:'GTA 6 Guy',leather:'Leather Boss',girl:'Lucia',whitesuit:'White Suit Boss'};
-  document.getElementById('avatarTxt').innerText=names[selectedAvatar];
-  document.getElementById('phoneAvatar').innerText=names[selectedAvatar];
-  const carNames={racer:'Green Racer #62',blue:'Light Blue',bugatti:'Bugatti Blue',grey:'Grey Conv.',classic:'Black Classic',white:'White + Red'};
+  document.getElementById('respectTxt')?.remove; 
+  const names={tattoo:'Tattoo Boss',cj:'CJ',michael:'Michael',tactical:'Tactical Hero',girl:'Lucia'};
+  document.getElementById('avatarTxt').innerText=names[selectedAvatar]||'Tattoo Boss';
+  const carNames={racer:'#62 Racer',blue:'Light Blue',bugatti:'Bugatti',grey:'Grey Conv.',classic:'Black Classic',white:'White + Red'};
   document.getElementById('carTxt').innerText=carNames[currentCarType];
-  document.getElementById('phoneCar').innerText=carNames[currentCarType];
+  document.getElementById('weaponTxt').innerText=currentWeapon;
+  document.getElementById('ammoTxt').innerText=ammo;
   document.getElementById('wanted').innerText='★'.repeat(wanted)+'☆'.repeat(5-wanted);
-  document.getElementById('phoneHealth').innerText=health; document.getElementById('phoneArmor').innerText=armor; document.getElementById('phoneMoney').innerText='$'+money.toLocaleString(); document.getElementById('phoneWanted').innerText=wanted;
+  document.getElementById('phoneHealth').innerText=health; document.getElementById('phoneArmor').innerText=armor; document.getElementById('phoneMoney').innerText='$'+money.toLocaleString();
 }
-window.pickAvatar=(type)=>{ selectedAvatar=type; document.querySelectorAll('.avatarCard').forEach(c=>c.classList.remove('active')); document.getElementById('card-'+type).classList.add('active'); if(player) applyAvatarLook(); };
-window.confirmAvatar=()=>{ document.getElementById('avatarSelect').style.display='none'; document.getElementById('menu').style.display='flex'; const names={tattoo:'Tattoo Boss',cj:'CJ',michael:'Michael',gta6guy:'GTA 6 Guy',leather:'Leather Boss',girl:'Lucia',whitesuit:'White Suit Boss'}; document.getElementById('menuAvatar').innerText='Avatar: '+names[selectedAvatar]+' • 6 Cars • Tattoo • GTA Map • Police'; if(player) applyAvatarLook(); };
-window.backToAvatar=()=>{ document.getElementById('avatarSelect').style.display='flex'; closeAll(); };
-function applyAvatarLook(){
-  if(!playerParts.torso) return;
-  const skin=playerParts.head.material, shirt=playerParts.torso.material, hair=playerParts.hair;
-  if(tattooGroup) while(tattooGroup.children.length) tattooGroup.remove(tattooGroup.children[0]);
-  if(selectedAvatar==='tattoo'){ skin.color.set(0xc9a17a); shirt.color.set(0xd9c9a0); hair.material.color.set(0x111111); hair.visible=true; addTattooVisual('full'); }
-  else if(selectedAvatar==='cj'){ skin.color.set(0x4a2c1a); shirt.color.set(0xffffff); hair.material.color.set(0x111111); }
-  else if(selectedAvatar==='michael'){ skin.color.set(0xd9a88a); shirt.color.set(0xaaaaaa); hair.material.color.set(0x333333); }
-  else if(selectedAvatar==='gta6guy'){ skin.color.set(0xc9a17a); shirt.color.set(0x1a7a2a); hair.material.color.set(0x111111); }
-  else if(selectedAvatar==='leather'){ skin.color.set(0x8a5a3a); shirt.color.set(0x111111); hair.material.color.set(0x111111); }
-  else if(selectedAvatar==='girl'){ skin.color.set(0xc9a17a); shirt.color.set(0x222222); hair.material.color.set(0x4a2a1a); player.scale.set(0.95,1.65,0.95); addTattooVisual('dragon'); }
-  else if(selectedAvatar==='whitesuit'){ skin.color.set(0xd9a88a); shirt.color.set(0xffffff); hair.material.color.set(0x111111); }
-  if(selectedAvatar!=='girl') player.scale.set(1.05,1.72,1.05);
-  updateHUD();
-}
+window.startGame=(m)=>{ mode=m; document.getElementById('menu').style.display='none'; document.getElementById('joyBase').style.display='block'; document.getElementById('rightControls').style.display='flex'; document.getElementById('topButtons').style.display='flex'; document.getElementById('weaponBar').style.display='flex'; document.getElementById('carBar').style.display='flex'; showMsg("ACTION MODE: Hold 🔫 to shoot! AIM to zoom! CROUCH for cover!"); };
+window.openPanel=(id)=>{ document.getElementById(id).style.display='flex'; };
+window.closeAll=()=>{ document.querySelectorAll('#phone,#tattooUI,#carUI,#weaponUI,#avatarUI').forEach(e=>e.style.display='none'); };
+window.heal=()=>{ if(money<1000) return alert('Money no reach'); money-=1000; health=100; updateHUD(); showMsg('Healed!'); closeAll(); };
+window.loseWanted=()=>{ if(money<3000) return alert('Money no reach'); money-=3000; wanted=0; policeCars.forEach(p=>p.active=false); policeOfficers.forEach(p=>p.userData.chasing=false); updateHUD(); showMsg('Police bribed!'); closeAll(); };
+window.pickAvatar=(type)=>{ selectedAvatar=type; if(player) applyAvatarLook(); updateHUD(); };
+window.toggleAim=(e)=>{ e.preventDefault(); isAiming=!isAiming; document.getElementById('crosshair').style.display=isAiming?'block':'none'; document.getElementById('aimBtn').style.background=isAiming?'#ff2d55':'#222'; if(isAiming) showMsg('🎯 AIMING - Zoom!'); };
+window.toggleCrouch=(e)=>{ e.preventDefault(); isCrouching=!isCrouching; document.getElementById('crouchBtn').style.background=isCrouching?'#7dd956':'#333'; if(player) player.scale.y=isCrouching?1.35:1.78; showMsg(isCrouching?'🧎 Crouch - Cover!':'Standing!'); };
 function addTattooVisual(type){
   if(!tattooGroup){ tattooGroup=new THREE.Group(); player.add(tattooGroup); }
-  const canvas=document.createElement('canvas'); canvas.width=256; canvas.height=256;
-  const x=canvas.getContext('2d'); x.fillStyle='#111'; x.font='900 80px Arial'; x.textAlign='center';
+  const canvas=document.createElement('canvas'); canvas.width=256; canvas.height=256; const x=canvas.getContext('2d'); x.fillStyle='#111'; x.font='900 80px Arial'; x.textAlign='center';
   if(type==='full'){ x.fillText('💀',128,90); x.fillText('🐉',128,180); x.font='900 40px Arial'; x.fillText('MAFIA',128,240); } else { x.fillText('🐉',128,128); }
   x.strokeStyle='#111'; x.lineWidth=5; x.beginPath(); x.arc(128,128,110,0,Math.PI*2); x.stroke();
   const tex=new THREE.CanvasTexture(canvas); const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true});
-  const left=new THREE.Mesh(new THREE.PlaneGeometry(0.35,0.55), mat); left.position.set(-0.42,1.15,0.14); tattooGroup.add(left);
-  const right=new THREE.Mesh(new THREE.PlaneGeometry(0.35,0.55), mat); right.position.set(0.42,1.15,0.14); tattooGroup.add(right);
-  if(type==='full'){ const chest=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.4), mat); chest.position.set(0,1.15,0.18); tattooGroup.add(chest); }
+  const left=new THREE.Mesh(new THREE.PlaneGeometry(0.32,0.55), mat); left.position.set(-0.42,1.15,0.16); tattooGroup.add(left);
+  const right=new THREE.Mesh(new THREE.PlaneGeometry(0.32,0.55), mat); right.position.set(0.42,1.15,0.16); tattooGroup.add(right);
+  if(type==='full'){ const chest=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.4), mat); chest.position.set(0,1.15,0.20); tattooGroup.add(chest); }
 }
-window.addTattoo=(type)=>{ const prices={dragon:1000,skull:1200,mafia:1500,full:3000}; if(money<prices[type]) return alert('Money no reach!'); money-=prices[type]; updateHUD(); addTattooVisual(type==='full'?'full':'dragon'); showMsg('💀 Tattoo added: '+type+'!'); closeAll(); };
+window.addTattoo=(type)=>{ if(money<1000) return alert('Money no reach'); money-=1000; updateHUD(); addTattooVisual(type==='full'?'full':'dragon'); showMsg('💀 Tattoo added!'); closeAll(); };
 window.removeTattoo=()=>{ if(!tattooGroup) return; while(tattooGroup.children.length) tattooGroup.remove(tattooGroup.children[0]); showMsg('Tattoo removed!'); };
-window.startGame=(m)=>{ mode=m; document.getElementById('menu').style.display='none'; document.getElementById('joyBase').style.display='block'; document.getElementById('rightControls').style.display='flex'; document.getElementById('topButtons').style.display='flex'; document.getElementById('weaponBar').style.display='flex'; document.getElementById('carBar').style.display='flex'; document.getElementById('fullMapBtn').style.display='block'; showMsg("ALL JOINED! You are "+selectedAvatar+"! #62 Racer dey garage!"); };
-window.openPanel=(id)=>{ document.getElementById(id).style.display='flex'; };
-window.closeAll=()=>{ document.querySelectorAll('#phone,#tattooUI,#carUI,#weaponUI,#fullMap,#shop').forEach(e=>e.style.display='none'); };
-window.openFullMap=()=>{ document.getElementById('fullMap').style.display='flex'; drawFullMap(); };
-window.closeFullMap=()=>{ document.getElementById('fullMap').style.display='none'; };
-window.heal=()=>{ if(money<1000) return alert('Money no reach'); money-=1000; health=100; updateHUD(); showMsg('Healed!'); closeAll(); };
-window.loseWanted=()=>{ if(money<3000) return alert('Money no reach'); money-=3000; wanted=0; policeCars.forEach(p=>p.active=false); policeOfficers.forEach(p=>p.userData.chasing=false); updateHUD(); showMsg('Police bribed!'); closeAll(); };
 window.selectCar=(type)=>{ currentCarType=type; document.querySelectorAll('#carBar button').forEach(b=>b.classList.remove('active')); const map={racer:'cRacer',blue:'cBlue',bugatti:'cBugatti',grey:'cGrey',classic:'cClassic',white:'cWhite'}; document.getElementById(map[type]).classList.add('active'); if(car) scene.remove(car); car=makeYourCar(type); car.position.copy(player.position).add(new THREE.Vector3(4,0,0)); scene.add(car); currentVehicle=car; updateHUD(); showMsg('🚗 New car: '+type); };
-window.selectWeapon=(name)=>{ if(!ownedWeapons.includes(name)) return alert('Buy first!'); currentWeapon=name; updateHUD(); document.querySelectorAll('#weaponBar button').forEach(b=>b.classList.remove('active')); document.getElementById('w'+name).classList.add('active'); buildGun(); };
+window.selectWeapon=(name)=>{ if(!ownedWeapons.includes(name)) return alert('Buy first!'); currentWeapon=name; ammo=name==='Pistol'?12:name==='Shotgun'?6:name==='Sniper'?5:30; updateHUD(); document.querySelectorAll('#weaponBar button').forEach(b=>b.classList.remove('active')); document.getElementById('w'+name).classList.add('active'); buildGun(); };
 window.buyWeapon=(name)=>{ const prices={Pistol:500,Rifle:2500,Shotgun:2000,SMG:1800,Sniper:4000}; if(ownedWeapons.includes(name)){ selectWeapon(name); closeAll(); return; } if(money<prices[name]) return alert('Money no reach!'); money-=prices[name]; ownedWeapons.push(name); selectWeapon(name); updateHUD(); closeAll(); };
-function buildGun(){ if(!gunGroup) return; while(gunGroup.children.length) gunGroup.remove(gunGroup.children[0]); const mat=new THREE.MeshStandardMaterial({color:0x111111,metalness:0.9}); if(currentWeapon==='Pistol'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.35), mat); b.position.set(0,0,0.15); gunGroup.add(b); } else if(currentWeapon==='Rifle'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.14,1.15), mat); b.position.set(0,0,0.5); gunGroup.add(b); } else if(currentWeapon==='Shotgun'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,1.05), new THREE.MeshStandardMaterial({color:0x5a2a1a})); b.position.set(0,0,0.45); gunGroup.add(b); } else if(currentWeapon==='SMG'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.16,0.6), mat); b.position.set(0,0,0.25); gunGroup.add(b); } else if(currentWeapon==='Sniper'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,1.4), mat); b.position.set(0,0,0.65); gunGroup.add(b); } }
+function buildGun(){
+  if(!gunGroup) return; while(gunGroup.children.length) gunGroup.remove(gunGroup.children[0]);
+  const mat=new THREE.MeshStandardMaterial({color:0x111111,metalness:0.9,roughness:0.3}); const mat2=new THREE.MeshStandardMaterial({color:0x222222,metalness:0.8});
+  if(currentWeapon==='Pistol'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.35), mat); b.position.set(0,0,0.15); gunGroup.add(b); }
+  else if(currentWeapon==='Rifle'){
+    // REAL ACTION RIFLE - Big, with stock, grip, scope, mag!
+    const body=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.14,0.95), mat); body.position.set(0,0,0.45); gunGroup.add(body);
+    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.5,10), mat2); barrel.rotation.x=Math.PI/2; barrel.position.set(0,0.02,1.05); gunGroup.add(barrel);
+    const stock=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.14,0.35), mat2); stock.position.set(0,0,-0.15); gunGroup.add(stock);
+    const mag=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.28,0.12), mat2); mag.position.set(0,-0.18,0.35); mag.rotation.x=0.15; gunGroup.add(mag);
+    const grip=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.2,0.09), mat2); grip.position.set(0,-0.16,-0.05); grip.rotation.x=0.3; gunGroup.add(grip);
+    const scope=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.28,10), mat2); scope.rotation.x=Math.PI/2; scope.position.set(0,0.14,0.35); gunGroup.add(scope);
+    const handguard=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,0.45), new THREE.MeshStandardMaterial({color:0x333333})); handguard.position.set(0,-0.02,0.8); gunGroup.add(handguard);
+    gunMuzzle=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8), new THREE.MeshBasicMaterial({color:0xffff00})); gunMuzzle.position.set(0,0.02,1.3); gunMuzzle.visible=false; gunGroup.add(gunMuzzle);
+  }
+  else if(currentWeapon==='Shotgun'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.14,1.05), new THREE.MeshStandardMaterial({color:0x5a2a1a})); b.position.set(0,0,0.45); gunGroup.add(b); const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.9,10), mat); barrel.rotation.x=Math.PI/2; barrel.position.set(0,0.02,0.6); gunGroup.add(barrel); }
+  else if(currentWeapon==='SMG'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.16,0.6), mat); b.position.set(0,0,0.25); gunGroup.add(b); }
+  else if(currentWeapon==='Sniper'){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,1.4), mat); b.position.set(0,0,0.65); gunGroup.add(b); const scope=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.35,10), mat2); scope.rotation.x=Math.PI/2; scope.position.set(0,0.14,0.4); gunGroup.add(scope); }
+  gunGroup.traverse(o=>{if(o.isMesh) o.castShadow=true;});
+}
+function applyAvatarLook(){
+  if(!playerParts.torso) return;
+  const skin=playerParts.head.material, shirt=playerParts.torso.material, hair=playerParts.hair, vest=playerParts.vest, pants=playerParts.pants;
+  if(tattooGroup) while(tattooGroup.children.length) tattooGroup.remove(tattooGroup.children[0]);
+  // Reset
+  vest.visible=false; pants.material.color.set(0x1a1a2a);
+  if(selectedAvatar==='tattoo'){ skin.color.set(0xc9a17a); shirt.color.set(0xd9c9a0); hair.material.color.set(0x111111); hair.visible=true; addTattooVisual('full'); }
+  else if(selectedAvatar==='cj'){ skin.color.set(0x4a2c1a); shirt.color.set(0xffffff); hair.material.color.set(0x111111); }
+  else if(selectedAvatar==='michael'){ skin.color.set(0xd9a88a); shirt.color.set(0xaaaaaa); hair.material.color.set(0x333333); }
+  else if(selectedAvatar==='tactical'){ skin.color.set(0x8a5a3a); shirt.color.set(0x222222); hair.material.color.set(0x111111); vest.visible=true; vest.material.color.set(0x2a2a2a); pants.material.color.set(0x2a3a2a); }
+  else if(selectedAvatar==='girl'){ skin.color.set(0xc9a17a); shirt.color.set(0x222222); hair.material.color.set(0x4a2a1a); player.scale.set(0.95,1.65,0.95); addTattooVisual('dragon'); }
+  if(selectedAvatar!=='girl') player.scale.set(1.08,1.78,1.08);
+  updateHUD();
+}
 window.pressJump=(e)=>{ e.preventDefault(); window._doJump=true; };
-window.toggleRun=(e)=>{ e.preventDefault(); isRunning=!isRunning; document.getElementById('runBtn').style.background=isRunning?'#7dd956':'#333'; };
-window.pressCar=(e)=>{ e.preventDefault(); let nearest=currentVehicle, dist=999; [car,...myVehicles].forEach(v=>{ if(!v) return; const d=player.position.distanceTo(v.position); if(d<dist){dist=d; nearest=v;} }); if(!inCar && dist<8){ inCar=true; currentVehicle=nearest; carSpeed=0; showMsg('You enter car!'); } else if(inCar){ inCar=false; carSpeed=0; player.position.copy(currentVehicle.position).add(new THREE.Vector3(3,0,0)); } };
-window.pressInteract=(e)=>{ e.preventDefault(); if(player.position.distanceTo(new THREE.Vector3(-45,0,0))<15) openPanel('phone'); else if(player.position.distanceTo(new THREE.Vector3(80,0,0))<15) showMsg('🚓 Police Station: Stay calm!'); else showMsg('Go Shop / Police / Company!'); };
+window.toggleRun=(e)=>{ e.preventDefault(); isRunning=!isRunning; };
+window.pressCar=(e)=>{ e.preventDefault(); let nearest=currentVehicle, dist=999; [car].forEach(v=>{ if(!v) return; const d=player.position.distanceTo(v.position); if(d<dist){dist=d; nearest=v;} }); if(!inCar && dist<8){ inCar=true; currentVehicle=nearest; carSpeed=0; showMsg('You enter car!'); } else if(inCar){ inCar=false; carSpeed=0; player.position.copy(currentVehicle.position).add(new THREE.Vector3(3,0,0)); } };
 window.startShoot=(e)=>{ e.preventDefault(); isShooting=true; }; window.stopShoot=(e)=>{ e.preventDefault(); isShooting=false; };
 let joyActive=false, joyId=null, camActive=false, camId=null, lastCamX=0, lastCamY=0;
 const joyBase=document.getElementById('joyBase'), joyKnob=document.getElementById('joyKnob');
@@ -197,107 +186,87 @@ function joyStart(e){ const t=e.changedTouches?e.changedTouches[0]:e; const rect
 function joyMove(e){ const touches=e.changedTouches||[e]; for(let t of touches){ if(joyActive && t.identifier===joyId){ const rect=joyBase.getBoundingClientRect(); const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2; let dx=(t.clientX-cx)/45, dy=(t.clientY-cy)/45; const len=Math.sqrt(dx*dx+dy*dy); if(len>1){ dx/=len; dy/=len; } joyX=dx; joyY=dy; joyKnob.style.left=(35+dx*28)+'px'; joyKnob.style.top=(35+dy*28)+'px'; } if(camActive && t.identifier===camId){ yaw-=(t.clientX-lastCamX)*0.006; pitch-=(t.clientY-lastCamY)*0.004; pitch=Math.max(-0.1,Math.min(0.8,pitch)); lastCamX=t.clientX; lastCamY=t.clientY; } } }
 function joyEnd(e){ const touches=e.changedTouches||[e]; for(let t of touches){ if(t.identifier===joyId){ joyActive=false; joyX=0; joyY=0; joyKnob.style.left='35px'; joyKnob.style.top='35px'; } if(t.identifier===camId) camActive=false; } }
 document.addEventListener('touchstart',joyStart,{passive:false}); document.addEventListener('touchmove',joyMove,{passive:false}); document.addEventListener('touchend',joyEnd);
-function drawFullMap(){
-  const cv=document.getElementById('fullMapCanvas'); const ctx=cv.getContext('2d');
-  ctx.fillStyle='#1a5a9a'; ctx.fillRect(0,0,360,480);
-  ctx.fillStyle='#8a9a7a'; ctx.beginPath(); ctx.moveTo(60,60); ctx.quadraticCurveTo(180,10,300,80); ctx.quadraticCurveTo(340,200,300,350); ctx.quadraticCurveTo(250,470,140,440); ctx.quadraticCurveTo(40,380,50,200); ctx.quadraticCurveTo(40,100,60,60); ctx.fill();
-  ctx.fillStyle='#5ab0ff'; ctx.beginPath(); ctx.ellipse(200,180,55,30,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#d9c98a'; ctx.beginPath(); ctx.moveTo(210,80); ctx.lineTo(300,80); ctx.lineTo(300,180); ctx.lineTo(210,180); ctx.fill();
-  ctx.strokeStyle='#ff2d55'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(60,200); ctx.quadraticCurveTo(100,60,200,60); ctx.quadraticCurveTo(300,60,310,200); ctx.quadraticCurveTo(310,350,200,400); ctx.quadraticCurveTo(90,400,60,300); ctx.closePath(); ctx.stroke();
-  ctx.strokeStyle='#1a73e8'; ctx.lineWidth=2; ctx.beginPath(); for(let i=0;i<6;i++){ ctx.moveTo(80,340+i*18); ctx.lineTo(280,340+i*18); } for(let i=0;i<5;i++){ ctx.moveTo(80+i*40,340); ctx.lineTo(80+i*40,430); } ctx.stroke();
-  ctx.fillStyle='#555'; for(let i=0;i<4;i++) for(let j=0;j<3;j++){ ctx.fillRect(90+i*40,350+j*18,28,12); }
-  const mx=180+player.position.x*0.2, my=360+player.position.z*0.2;
-  ctx.fillStyle='#ffd700'; ctx.beginPath(); ctx.arc(Math.max(60,Math.min(300,mx)),Math.max(60,Math.min(430,my)),8,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='#00ff00'; ctx.fillRect(175,390,12,12); ctx.fillStyle='#fff'; ctx.font='10px Arial'; ctx.fillText('Mansion',190,400);
-  ctx.fillStyle='#00aaff'; ctx.fillRect(260,360,12,12); ctx.fillText('Airport',275,370);
-  document.getElementById('mapLoc').innerText='You dey: Grove St - X:'+Math.floor(player.position.x)+' Z:'+Math.floor(player.position.z);
-}
-function drawMinimap(){
-  const ctx=document.getElementById('mapCanvas').getContext('2d');
-  ctx.fillStyle='#1a5a9a'; ctx.fillRect(0,0,140,140);
-  ctx.fillStyle='#8a9a7a'; ctx.beginPath(); ctx.ellipse(70,70,55,60,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#ff2d55'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(70,70,50,55,0,0,Math.PI*2); ctx.stroke();
-  ctx.strokeStyle='#1a73e8'; ctx.lineWidth=1; for(let i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(30,100+i*8); ctx.lineTo(110,100+i*8); ctx.stroke(); }
-  const mx=70+player.position.x*0.12, my=70+player.position.z*0.12;
-  ctx.fillStyle='#00ff00'; ctx.fillRect(68,102,6,6);
-  ctx.fillStyle='#ffd700'; ctx.beginPath(); ctx.arc(Math.max(10,Math.min(130,mx)),Math.max(10,Math.min(130,my)),5,0,Math.PI*2); ctx.fill();
-}
-scene=new THREE.Scene(); scene.background=new THREE.Color(0x87b5d6); scene.fog=new THREE.Fog(0x87b5d6,90,650);
-camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,1500); camera.position.set(0,3.2,8.5);
+
+// === ACTION WORLD - Night, Neon, Rain shine ===
+scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0a1a); scene.fog=new THREE.Fog(0x0a0a1a,60,500);
+camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,1500); camera.position.set(0,3.2,8);
 renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
 document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xcfe8ff,0x2a2a2a,1.0));
-const sun=new THREE.DirectionalLight(0xfff1d6,2.8); sun.position.set(-120,120,80); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.camera.left=-320; sun.shadow.camera.right=320; sun.shadow.camera.top=320; sun.shadow.camera.bottom=-320; scene.add(sun);
-composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.15,0.8,0.85));
+scene.add(new THREE.HemisphereLight(0x2a2a4a,0x111111,0.9));
+const moon=new THREE.DirectionalLight(0x9ad6ff,1.8); moon.position.set(-100,150,80); moon.castShadow=true; moon.shadow.mapSize.set(4096,4096); moon.shadow.camera.left=-320; moon.shadow.camera.right=320; moon.shadow.camera.top=320; moon.shadow.camera.bottom=-320; scene.add(moon);
+const neonLight=new THREE.PointLight(0xff2d55,2,60); neonLight.position.set(0,8,0); scene.add(neonLight);
+composer=new EffectComposer(renderer); composer.addPass(new RenderPass(scene,camera)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.35,0.7,0.85));
 const pmrem=new THREE.PMREMGenerator(renderer);
 new RGBELoader().load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr',(hdr)=>{ scene.environment=pmrem.fromEquirectangular(hdr).texture; });
 const texLoader=new THREE.TextureLoader(); texLoader.setCrossOrigin('anonymous');
 function loadTex(url,rx=1,ry=1){ const t=texLoader.load(url); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); t.colorSpace=THREE.SRGBColorSpace; return t; }
 const groundTex=loadTex('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/terrain/grasslight-big.jpg',45,45);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000), new THREE.MeshStandardMaterial({color:0x6a8a5a,map:groundTex})); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
-const water=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000), new THREE.MeshStandardMaterial({color:0x1a5a9a,transparent:true,opacity:0.85})); water.rotation.x=-Math.PI/2; water.position.y=-0.2; scene.add(water);
-const sand=new THREE.Mesh(new THREE.RingGeometry(490,530,64), new THREE.MeshStandardMaterial({color:0xd9c98a})); sand.rotation.x=-Math.PI/2; sand.position.y=0.02; scene.add(sand);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000), new THREE.MeshStandardMaterial({color:0x1a1a1a,map:groundTex,roughness:0.4,metalness:0.3})); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 function gtaRoad(x,z,w,d){
-  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(w+12,0.22,d+12), new THREE.MeshStandardMaterial({color:0x9a9a9a})); sidewalk.position.set(x,0.11,z); scene.add(sidewalk);
-  const curb=new THREE.Mesh(new THREE.BoxGeometry(w+6,0.18,d+6), new THREE.MeshStandardMaterial({color:0x6a6a6a})); curb.position.set(x,0.14,z); scene.add(curb);
-  const road=new THREE.Mesh(new THREE.BoxGeometry(w,0.24,d), new THREE.MeshStandardMaterial({color:0x1f2126})); road.position.set(x,0.16,z); road.receiveShadow=true; scene.add(road);
+  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(w+12,0.22,d+12), new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:0.3,metalness:0.2})); sidewalk.position.set(x,0.11,z); scene.add(sidewalk);
+  const road=new THREE.Mesh(new THREE.BoxGeometry(w,0.24,d), new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.2,metalness:0.4})); road.position.set(x,0.16,z); road.receiveShadow=true; scene.add(road);
   const cnt=Math.floor((w>d?w:d)/8);
   for(let i=0;i<cnt;i++){
     const pos=-((w>d?w:d)/2)+5+i*8;
-    const y1=new THREE.Mesh(new THREE.BoxGeometry(w>d?3.5:0.35,0.26,d>w?3.5:0.35), new THREE.MeshStandardMaterial({color:0xffd700}));
-    const y2=new THREE.Mesh(new THREE.BoxGeometry(w>d?3.5:0.35,0.26,d>w?3.5:0.35), new THREE.MeshStandardMaterial({color:0xffd700}));
+    const y1=new THREE.Mesh(new THREE.BoxGeometry(w>d?3.5:0.35,0.26,d>w?3.5:0.35), new THREE.MeshStandardMaterial({color:0xffd700,emissive:0xffd700,emissiveIntensity:0.2}));
+    const y2=y1.clone();
     if(w>d){ y1.position.set(pos,0.18,d/2-1); y2.position.set(pos,0.18,d/2+1); } else { y1.position.set(w/2-1,0.18,pos); y2.position.set(w/2+1,0.18,pos); }
     scene.add(y1); scene.add(y2);
   }
-  for(let i=-400;i<=400;i+=45){ const tx=w>d?i:(x+(Math.random()<0.5?-1:1)*(w/2+8)); const tz=w>d?(z+(Math.random()<0.5?-1:1)*(d/2+8)):i; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.25,3,8), new THREE.MeshStandardMaterial({color:0x5a3a22})); trunk.position.set(tx,1.5,tz); scene.add(trunk); const leaves=new THREE.Mesh(new THREE.SphereGeometry(1.8,10,10), new THREE.MeshStandardMaterial({color:0x2a7a2a})); leaves.position.set(tx,4,tz); leaves.castShadow=true; scene.add(leaves); }
 }
 gtaRoad(0,0,900,26); gtaRoad(0,0,26,900); gtaRoad(0,150,900,22); gtaRoad(150,0,22,900);
-const highway=new THREE.Mesh(new THREE.TorusGeometry(380,13,8,64), new THREE.MeshStandardMaterial({color:0x1f2126})); highway.rotation.x=Math.PI/2; highway.position.y=0.16; scene.add(highway);
-const highwayYellow=new THREE.Mesh(new THREE.TorusGeometry(380,0.8,4,64), new THREE.MeshStandardMaterial({color:0xffd700})); highwayYellow.rotation.x=Math.PI/2; highwayYellow.position.y=0.28; scene.add(highwayYellow);
-function palmTree(x,z){ const g=new THREE.Group(); g.position.set(x,0,z); const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.28,7,8), new THREE.MeshStandardMaterial({color:0x5a3a22})); trunk.position.y=3.5; g.add(trunk); for(let i=0;i<7;i++){ const leaf=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.08,3.2), new THREE.MeshStandardMaterial({color:0x1a7a2a})); leaf.position.set(0,7,0); leaf.rotation.y=i*Math.PI*2/7; leaf.rotation.x=0.5; leaf.translateZ(1.4); g.add(leaf); } scene.add(g); }
-for(let i=-380;i<=380;i+=50){ palmTree(i,16); palmTree(i,-16); }
-function gtaBuilding(x,z,w,h,d,baseColor){ const g=new THREE.Group(); g.position.set(x,0,z); const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:baseColor})); body.position.y=h/2; body.castShadow=true; g.add(body); const winMat=new THREE.MeshStandardMaterial({color:0x1a2a3a,metalness:0.8,emissive:0xffa050,emissiveIntensity:0.15}); const rows=Math.floor(h/5), cols=Math.floor(w/3.5); for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ if(Math.random()<0.15) continue; const win=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.2), winMat); win.position.set(-w/2+2+c*3.2, 4+r*5, d/2+0.05); g.add(win); } scene.add(g); }
-const buildingColors=[0x8a8a8a,0x9a7a5a,0x7a8a9a,0xa89a8a,0x6a6a6a];
-for(let x=-400;x<=400;x+=48) for(let z=-400;z<=400;z+=48){ if(Math.abs(x)<30||Math.abs(z)<30) continue; if(Math.random()<0.25) continue; const h=28+Math.random()*85; gtaBuilding(x,z,22,h,22,buildingColors[Math.floor(Math.random()*buildingColors.length)]); }
-function trafficLight(x,z){ const g=new THREE.Group(); g.position.set(x,0,z); const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.2,6,8), new THREE.MeshStandardMaterial({color:0x1a1a1a})); pole.position.y=3; g.add(pole); const box=new THREE.Mesh(new THREE.BoxGeometry(0.8,1.8,0.5), new THREE.MeshStandardMaterial({color:0x111111})); box.position.y=6.5; g.add(box); const red=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10), new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:1.5})); red.position.set(0,6.9,0.3); g.add(red); const green=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10), new THREE.MeshStandardMaterial({color:0x003300})); green.position.set(0,6.1,0.3); g.add(green); scene.add(g); trafficLights.push({red,green,state:'red',timer:0}); }
+// Neon signs - Action city!
+function neonSign(x,z,text,color){
+  const c=document.createElement('canvas'); c.width=512; c.height=128; const ctx=c.getContext('2d'); ctx.fillStyle=color; ctx.fillRect(0,0,512,128); ctx.fillStyle='#fff'; ctx.font='900 48px Arial'; ctx.textAlign='center'; ctx.fillText(text,256,85);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)})); s.scale.set(10,2.5,1); s.position.set(x,12,z); scene.add(s);
+  const light=new THREE.PointLight(color,1.5,30); light.position.set(x,10,z); scene.add(light);
+}
+neonSign(-60,80,"VINWOOD", "#ff2d55"); neonSign(60,-80,"LIQUOR", "#00c853"); neonSign(-80,-80,"CLUB", "#ff00ff"); neonSign(80,80,"CASINO", "#ffd700");
+function gtaBuilding(x,z,w,h,d,baseColor){
+  const g=new THREE.Group(); g.position.set(x,0,z);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:baseColor,roughness:0.4,metalness:0.3})); body.position.y=h/2; body.castShadow=true; g.add(body);
+  const winMat=new THREE.MeshStandardMaterial({color:0x111111,metalness:0.8,emissive:0xffd700,emissiveIntensity:0.3});
+  const winMat2=new THREE.MeshStandardMaterial({color:0x111111,metalness:0.8,emissive:0x00ffff,emissiveIntensity:0.25});
+  const rows=Math.floor(h/5), cols=Math.floor(w/3.5);
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ if(Math.random()<0.2) continue; const win=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.2), Math.random()<0.5?winMat:winMat2); win.position.set(-w/2+2+c*3.2, 4+r*5, d/2+0.05); g.add(win); }
+  scene.add(g);
+}
+const buildingColors=[0x1a1a1a,0x2a2a2a,0x222222,0x1a1a2a,0x2a1a1a];
+for(let x=-400;x<=400;x+=48) for(let z=-400;z<=400;z+=48){ if(Math.abs(x)<30||Math.abs(z)<30) continue; if(Math.random()<0.25) continue; const h=30+Math.random()*90; gtaBuilding(x,z,22,h,22,buildingColors[Math.floor(Math.random()*buildingColors.length)]); }
+for(let i=-400;i<=400;i+=70){ const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,8,8), new THREE.MeshStandardMaterial({color:0x111111})); pole.position.set(i,4,14); scene.add(pole); const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.4,10,10), new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffd9a0,emissiveIntensity:2})); lamp.position.set(i,8,14); scene.add(lamp); }
+function trafficLight(x,z){ const g=new THREE.Group(); g.position.set(x,0,z); const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.2,6,8), new THREE.MeshStandardMaterial({color:0x111111})); pole.position.y=3; g.add(pole); const box=new THREE.Mesh(new THREE.BoxGeometry(0.8,1.8,0.5), new THREE.MeshStandardMaterial({color:0x111111})); box.position.y=6.5; g.add(box); const red=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10), new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:2})); red.position.set(0,6.9,0.3); g.add(red); const green=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,10), new THREE.MeshStandardMaterial({color:0x003300})); green.position.set(0,6.1,0.3); g.add(green); scene.add(g); trafficLights.push({red,green,state:'red',timer:0}); }
 trafficLight(14,14); trafficLight(-14,-14);
 const mansion=new THREE.Group(); mansion.position.set(0,0,12); scene.add(mansion);
-const mMain=new THREE.Mesh(new THREE.BoxGeometry(36,13,24), new THREE.MeshStandardMaterial({color:0xd9c9a0})); mMain.position.set(0,6.5,0); mMain.castShadow=true; mansion.add(mMain);
+const mMain=new THREE.Mesh(new THREE.BoxGeometry(36,13,24), new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:0.4})); mMain.position.set(0,6.5,0); mMain.castShadow=true; mansion.add(mMain);
 const mPool=new THREE.Mesh(new THREE.BoxGeometry(16,0.6,8), new THREE.MeshStandardMaterial({color:0x00aaff,metalness:0.9})); mPool.position.set(18,0.3,-6); mansion.add(mPool);
 const couch=new THREE.Mesh(new THREE.BoxGeometry(6,1.5,2.5), new THREE.MeshStandardMaterial({color:0x4a4a4a})); couch.position.set(-5,0.75,18); scene.add(couch);
 const tv=new THREE.Mesh(new THREE.BoxGeometry(4,2.2,0.2), new THREE.MeshStandardMaterial({color:0x111111})); tv.position.set(-5,2.5,20); scene.add(tv);
-const rug=new THREE.Mesh(new THREE.BoxGeometry(8,0.1,6), new THREE.MeshStandardMaterial({color:0x8a6a4a})); rug.position.set(-5,0.05,15); scene.add(rug);
 function label(text,color){ const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d'); x.fillStyle=color; x.fillRect(0,0,512,128); x.fillStyle='#fff'; x.font='900 40px Arial'; x.textAlign='center'; x.fillText(text,256,82); const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)})); s.scale.set(8,2,1); return s; }
-function buildingBox(x,z,w,h,d,color,txt,lc){ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color})); b.position.set(x,h/2,z); b.castShadow=true; scene.add(b); const l=label(txt,lc); l.position.set(x,h+3,z); scene.add(l); return b; }
-buildingBox(-80,0,20,12,16,0xf0f0f0,"🏥 HOSPITAL","#00c853"); buildingBox(80,0,22,13,18,0x1a73e8,"🚓 POLICE STATION","#1a73e8"); buildingBox(-80,-80,24,30,20,0x333333,"🏢 COMPANY","#333"); buildingBox(0,-180,40,15,30,0xffd700,"✈️ AIRPORT","#ff9500"); buildingBox(-45,0,20,9,15,0xffd700,"🛒 SHOP","#ff2d55"); buildingBox(0,70,30,11,20,0xffffff,"👑 BOSS HOUSE","#000");
+function buildingBox(x,z,w,h,d,color,txt,lc){ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color,roughness:0.4})); b.position.set(x,h/2,z); b.castShadow=true; scene.add(b); const l=label(txt,lc); l.position.set(x,h+3,z); scene.add(l); return b; }
+buildingBox(-80,0,20,12,16,0x111111,"🏥 HOSPITAL","#00c853"); buildingBox(80,0,22,13,18,0x1a73e8,"🚓 POLICE","#1a73e8"); buildingBox(-80,-80,24,30,20,0x222222,"🏢 COMPANY","#333"); buildingBox(0,-180,40,15,30,0x222222,"✈️ AIRPORT","#ff9500"); buildingBox(-45,0,20,9,15,0x222222,"🛒 SHOP","#ff2d55"); buildingBox(0,70,30,11,20,0x111111,"👑 BOSS HOUSE","#000");
 airplane=new THREE.Group(); scene.add(airplane); const planeBody=new THREE.Mesh(new THREE.CapsuleGeometry(1.2,8,6,12), new THREE.MeshStandardMaterial({color:0xffffff})); planeBody.rotation.z=Math.PI/2; airplane.add(planeBody); const wing=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.15,10), new THREE.MeshStandardMaterial({color:0x1a73e8})); airplane.add(wing); airplane.position.set(-400,120,100); airplane.scale.set(2,2,2);
-function makePoliceOfficer(isFemale,isSergeant){
+
+// === POLICE - Action style ===
+function makePoliceOfficer(isFemale){
   const g=new THREE.Group();
-  const shirtColor=isFemale?0x1a2a6a:0x111111; const shirtMat=new THREE.MeshStandardMaterial({color:shirtColor,roughness:0.8}); const pantsMat=new THREE.MeshStandardMaterial({color:0x111111}); const skinMat=new THREE.MeshStandardMaterial({color:[0xc9a17a,0x8a5a3a,0x6b4423][Math.floor(Math.random()*3)]});
+  const shirtMat=new THREE.MeshStandardMaterial({color:isFemale?0x1a2a6a:0x111111}); const pantsMat=new THREE.MeshStandardMaterial({color:0x111111}); const skinMat=new THREE.MeshStandardMaterial({color:[0xc9a17a,0x8a5a3a][Math.floor(Math.random()*2)]});
   const torso=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.75,0.32), shirtMat); torso.position.y=1.15; g.add(torso);
-  const badge=new THREE.Mesh(new THREE.CircleGeometry(0.07,12), new THREE.MeshStandardMaterial({color:0xffd700,metalness:1,emissive:0xffd700,emissiveIntensity:0.3})); badge.position.set(0.18,1.3,0.17); g.add(badge);
-  const nameTag=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.05,0.01), new THREE.MeshStandardMaterial({color:0xffffff})); nameTag.position.set(-0.18,1.3,0.17); g.add(nameTag);
-  if(isSergeant){ for(let i=0;i<3;i++){ const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.03,0.01), new THREE.MeshStandardMaterial({color:0xffd700})); stripe.position.set(-0.35,1.4-i*0.06,0.17); stripe.rotation.z=0.5; g.add(stripe); } }
+  const badge=new THREE.Mesh(new THREE.CircleGeometry(0.07,12), new THREE.MeshStandardMaterial({color:0xffd700,metalness:1})); badge.position.set(0.18,1.3,0.17); g.add(badge);
   const head=new THREE.Mesh(new THREE.SphereGeometry(0.22,16,16), skinMat); head.position.y=1.72; head.scale.set(0.9,1.1,0.9); g.add(head);
   const hair=new THREE.Mesh(new THREE.SphereGeometry(0.23,12,12,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111})); hair.position.y=1.76; g.add(hair);
-  const eyeMat=new THREE.MeshStandardMaterial({color:0x000000}); const eL=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8), eyeMat); eL.position.set(-0.08,1.74,0.19); g.add(eL); const eR=eL.clone(); eR.position.x=0.08; g.add(eR);
-  const legL=new THREE.Group(); legL.position.set(-0.15,0.78,0); const lm=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.75,0.24), pantsMat); lm.position.y=-0.38; legL.add(lm); const shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.12,0.42), new THREE.MeshStandardMaterial({color:0x000000})); shoeL.position.set(0,-0.78,0.06); legL.add(shoeL); g.add(legL);
-  const legR=new THREE.Group(); legR.position.set(0.15,0.78,0); const rm=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.75,0.24), pantsMat); rm.position.y=-0.38; legR.add(rm); const shoeR=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.12,0.42), new THREE.MeshStandardMaterial({color:0x000000})); shoeR.position.set(0,-0.78,0.06); legR.add(shoeR); g.add(legR);
+  const legL=new THREE.Group(); legL.position.set(-0.15,0.78,0); const lm=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.75,0.24), pantsMat); lm.position.y=-0.38; legL.add(lm); g.add(legL);
+  const legR=new THREE.Group(); legR.position.set(0.15,0.78,0); const rm=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.75,0.24), pantsMat); rm.position.y=-0.38; legR.add(rm); g.add(legR);
   const armL=new THREE.Group(); armL.position.set(-0.42,1.45,0); const am=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.6,0.2), shirtMat); am.position.y=-0.3; armL.add(am); g.add(armL);
   const armR=new THREE.Group(); armR.position.set(0.42,1.45,0); const am2=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.6,0.2), shirtMat); am2.position.y=-0.3; armR.add(am2); g.add(armR);
-  const belt=new THREE.Mesh(new THREE.BoxGeometry(0.64,0.1,0.34), new THREE.MeshStandardMaterial({color:0x000000})); belt.position.y=0.82; g.add(belt);
-  const holster=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.22,0.08), new THREE.MeshStandardMaterial({color:0x111111})); holster.position.set(0.35,0.75,0.15); g.add(holster);
   g.scale.set(1.05,1.72,1.05); g.traverse(o=>{if(o.isMesh) o.castShadow=true;});
-  g.userData={legL,legR,armL,armR,speed:0.02+Math.random()*0.03,dir:Math.random()*Math.PI*2,change:0,walkPhase:Math.random()*10,chasing:false,hp:5};
-  return g;
+  g.userData={legL,legR,armL,armR,speed:0.02+Math.random()*0.03,dir:Math.random()*Math.PI*2,change:0,walkPhase:Math.random()*10,chasing:false,hp:5}; return g;
 }
-for(let i=0;i<10;i++){ const isFemale=i%3===0; const isSergeant=i%4===0; const off=makePoliceOfficer(isFemale,isSergeant); if(i<4) off.position.set(80+(Math.random()-0.5)*20,0,(Math.random()-0.5)*20); else off.position.set((Math.random()-0.5)*200,0,(Math.random()-0.5)*200); scene.add(off); policeOfficers.push(off); }
-const policeLabel=label("👮 POLICE - JENKINS & TEAM","#1a73e8"); policeLabel.position.set(80,18,0); scene.add(policeLabel);
+for(let i=0;i<10;i++){ const off=makePoliceOfficer(i%3===0); if(i<4) off.position.set(80+(Math.random()-0.5)*20,0,(Math.random()-0.5)*20); else off.position.set((Math.random()-0.5)*200,0,(Math.random()-0.5)*200); scene.add(off); policeOfficers.push(off); }
 const peoplesGroup=new THREE.Group(); scene.add(peoplesGroup);
 function makeRealPerson(){
   const g=new THREE.Group(); const hScale=1.65+Math.random()*0.25, wScale=0.95+Math.random()*0.35; g.scale.set(wScale,hScale,wScale);
-  const skinMat=new THREE.MeshStandardMaterial({color:[0xc9a17a,0x8a5a3a,0x6b4423,0x4a2c1a][Math.floor(Math.random()*4)]}); const shirtMat=new THREE.MeshStandardMaterial({color:[0x222222,0x333333,0x1a73e8,0xffffff,0x8a2be2][Math.floor(Math.random()*5)]}); const pantsMat=new THREE.MeshStandardMaterial({color:0x1a1a2a});
+  const skinMat=new THREE.MeshStandardMaterial({color:[0xc9a17a,0x8a5a3a,0x6b4423,0x4a2c1a][Math.floor(Math.random()*4)]}); const shirtMat=new THREE.MeshStandardMaterial({color:[0x222222,0x333333,0x1a73e8,0xffffff][Math.floor(Math.random()*4)]}); const pantsMat=new THREE.MeshStandardMaterial({color:0x1a1a2a});
   const torso=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.75,0.32), shirtMat); torso.position.y=1.15; g.add(torso);
   const head=new THREE.Mesh(new THREE.SphereGeometry(0.22,16,16), skinMat); head.position.y=1.72; head.scale.set(0.9,1.1,0.9); g.add(head);
   const hair=new THREE.Mesh(new THREE.SphereGeometry(0.23,12,12,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111})); hair.position.y=1.76; g.add(hair);
@@ -309,25 +278,78 @@ function makeRealPerson(){
   g.userData={legL,legR,armL,armR,speed:0.02+Math.random()*0.04,dir:Math.random()*Math.PI*2,change:0,walkPhase:Math.random()*10,angry:false,hp:3}; g.traverse(o=>{if(o.isMesh) o.castShadow=true;}); return g;
 }
 for(let i=0;i<90;i++){ const p=makeRealPerson(); peoplesGroup.add(p); peoples.push(p); }
-for(let i=0;i<6;i++){ const e=makeRealPerson(); e.position.set((Math.random()-0.5)*120,0,(Math.random()-0.5)*120); peoplesGroup.add(e); enemies.push({mesh:e,hp:3}); }
-player=new THREE.Group(); player.position.set(0,0,5); player.scale.set(1.05,1.72,1.05); scene.add(player);
-const skinMat=new THREE.MeshStandardMaterial({color:0xc9a17a}); const shirtMat=new THREE.MeshStandardMaterial({color:0xd9c9a0}); const pantsMat=new THREE.MeshStandardMaterial({color:0x1a1a2a});
-const torso=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.78,0.34), shirtMat); torso.position.y=1.15; player.add(torso);
-const pHead=new THREE.Mesh(new THREE.SphereGeometry(0.23,18,18), skinMat); pHead.position.y=1.78; pHead.scale.set(0.88,1.12,0.88); player.add(pHead);
-const avatarHair=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,14,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111})); avatarHair.position.y=1.82; player.add(avatarHair);
-const eyeMat=new THREE.MeshStandardMaterial({color:0x000000}); const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8), eyeMat); eyeL.position.set(-0.08,1.80,0.19); player.add(eyeL); const eyeR=eyeL.clone(); eyeR.position.x=0.08; player.add(eyeR);
-const beard=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.08,0.05), new THREE.MeshStandardMaterial({color:0x111111})); beard.position.set(0,1.63,0.19); player.add(beard);
-function makeLeg(x){ const g=new THREE.Group(); g.position.set(x,0.78,0); const leg=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.78,0.26), pantsMat); leg.position.y=-0.39; g.add(leg); const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.14,0.48), new THREE.MeshStandardMaterial({color:0x0a0a0a})); shoe.position.set(0,-0.80,0.08); g.add(shoe); return g; }
-const legL=makeLeg(-0.16); player.add(legL); const legR=makeLeg(0.16); player.add(legR);
-function makeArm(x){ const g=new THREE.Group(); g.position.set(x,1.48,0); const a=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.62,0.21), shirtMat); a.position.y=-0.32; g.add(a); const hand=new THREE.Mesh(new THREE.SphereGeometry(0.09,10,10), skinMat); hand.position.y=-0.66; g.add(hand); return g; }
-const armL=makeArm(-0.42); player.add(armL); const armR=makeArm(0.42); player.add(armR);
+for(let i=0;i<8;i++){ const e=makeRealPerson(); e.position.set((Math.random()-0.5)*120,0,(Math.random()-0.5)*120); peoplesGroup.add(e); enemies.push({mesh:e,hp:5}); }
+
+// === YOU - ACTION HERO - GUD LOOK ===
+player=new THREE.Group(); player.position.set(0,0,5); player.scale.set(1.08,1.78,1.08); scene.add(player);
+// Skin - Realistic
+const skinMat=new THREE.MeshStandardMaterial({color:0xc9a17a,roughness:0.55});
+const shirtMat=new THREE.MeshStandardMaterial({color:0xd9c9a0,roughness:0.75});
+const pantsMat=new THREE.MeshStandardMaterial({color:0x1a1a2a,roughness:0.85});
+// Chest - Broad, Muscular, Action Hero - Wide shoulders!
+const torso=new THREE.Mesh(new THREE.BoxGeometry(0.78,0.85,0.38), shirtMat); torso.position.y=1.18; torso.castShadow=true; player.add(torso);
+// Tactical Vest - Action!
+const vest=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.65,0.42), new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:0.6})); vest.position.y=1.22; vest.visible=false; player.add(vest);
+// Vest pockets
+const pocketL=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.2,0.05), new THREE.MeshStandardMaterial({color:0x111111})); pocketL.position.set(-0.2,1.1,0.22); vest.add(pocketL);
+const pocketR=pocketL.clone(); pocketR.position.x=0.2; vest.add(pocketR);
+// Shoulder pads - Broad!
+const shoulderL=new THREE.Mesh(new THREE.SphereGeometry(0.18,10,10), shirtMat); shoulderL.position.set(-0.48,1.52,0); player.add(shoulderL);
+const shoulderR=shoulderL.clone(); shoulderR.position.x=0.48; player.add(shoulderR);
+// Neck
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.18,10), skinMat); neck.position.y=1.65; player.add(neck);
+// Head - Small, Realistic, Action Hero - NOT big cartoon!
+const pHead=new THREE.Mesh(new THREE.SphereGeometry(0.24,18,18), skinMat); pHead.position.y=1.82; pHead.scale.set(0.88,1.05,0.88); pHead.castShadow=true; player.add(pHead);
+// Hair - Fade, Short, Action!
+const avatarHair=new THREE.Mesh(new THREE.SphereGeometry(0.25,14,14,0,Math.PI*2,0,Math.PI/2), new THREE.MeshStandardMaterial({color:0x111111,roughness:0.9})); avatarHair.position.y=1.86; avatarHair.scale.set(0.9,0.75,0.9); player.add(avatarHair);
+const fadeSide=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.12,0.46), new THREE.MeshStandardMaterial({color:0x0a0a0a})); fadeSide.position.y=1.78; player.add(fadeSide);
+// Ears
+const earL=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,8), skinMat); earL.position.set(-0.22,1.82,0); player.add(earL);
+const earR=earL.clone(); earR.position.x=0.22; player.add(earR);
+// Eyes - Small, Sharp, Action!
+const eyeMat=new THREE.MeshStandardMaterial({color:0x000000,roughness:0.2});
+const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8), eyeMat); eyeL.position.set(-0.09,1.84,0.20); player.add(eyeL);
+const eyeR=eyeL.clone(); eyeR.position.x=0.09; player.add(eyeR);
+// Eyebrows - Sharp
+const browL=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,0.02), new THREE.MeshStandardMaterial({color:0x111111})); browL.position.set(-0.09,1.90,0.21); player.add(browL);
+const browR=browL.clone(); browR.position.x=0.09; player.add(browR);
+// Nose - Sharp
+const nose=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.08,0.04), skinMat); nose.position.set(0,1.78,0.22); player.add(nose);
+// Mouth - Thin
+const mouth=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.02,0.02), new THREE.MeshStandardMaterial({color:0x2a1a1a})); mouth.position.set(0,1.70,0.21); player.add(mouth);
+// Beard + Scar - Action Hero!
+const beard=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.09,0.05), new THREE.MeshStandardMaterial({color:0x111111})); beard.position.set(0,1.65,0.20); player.add(beard);
+const scar=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.12,0.01), new THREE.MeshStandardMaterial({color:0x8a3a3a})); scar.position.set(0.12,1.84,0.21); scar.rotation.z=0.3; player.add(scar);
+// Arms - Muscular!
+function makeArm(x){
+  const g=new THREE.Group(); g.position.set(x,1.50,0);
+  // Upper arm - Muscular
+  const upper=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.38,0.24), shirtMat); upper.position.y=-0.18; upper.castShadow=true; g.add(upper);
+  // Forearm - Skin with tattoo area
+  const fore=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.35,0.20), skinMat); fore.position.y=-0.55; g.add(fore);
+  // Glove - Tactical!
+  const glove=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10), new THREE.MeshStandardMaterial({color:0x111111,roughness:0.4})); glove.position.y=-0.78; g.add(glove);
+  return g;
+}
+const armL=makeArm(-0.50); player.add(armL); const armR=makeArm(0.50); player.add(armR);
+// Legs - Cargo Pants + Combat Boots!
+function makeLeg(x){
+  const g=new THREE.Group(); g.position.set(x,0.78,0);
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.78,0.30), pantsMat); leg.position.y=-0.39; leg.castShadow=true; g.add(leg);
+  // Cargo pocket
+  const cargo=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.22,0.08), new THREE.MeshStandardMaterial({color:0x222222})); cargo.position.set(0.16,-0.35,0); g.add(cargo);
+  // Combat Boot - Big!
+  const boot=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.16,0.55), new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.3})); boot.position.set(0,-0.82,0.10); boot.castShadow=true; g.add(boot);
+  return g;
+}
+const legL=makeLeg(-0.18); player.add(legL); const legR=makeLeg(0.18); player.add(legR);
 gunGroup=new THREE.Group(); gunGroup.position.set(0.12,1.05,0.25); armR.add(gunGroup);
-playerParts={legL,legR,armL,armR,torso,head:pHead,hair:avatarHair};
+playerParts={legL,legR,armL,armR,torso,head:pHead,hair:avatarHair,vest,pants:pantsMat};
 buildGun(); applyAvatarLook();
-boss=new THREE.Group(); boss.position.set(0,0,55); boss.scale.set(1.05,1.78,1.05); scene.add(boss);
-const bTorso=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.8,0.36), new THREE.MeshStandardMaterial({color:0x111111})); bTorso.position.y=1.15; boss.add(bTorso);
-const bHead=new THREE.Mesh(new THREE.SphereGeometry(0.23,16,16), skinMat); bHead.position.y=1.78; boss.add(bHead);
-const bossLabel=label("👑 BOSS","#000"); bossLabel.position.set(0,3.6,0); boss.add(bossLabel);
+boss=new THREE.Group(); boss.position.set(0,0,55); boss.scale.set(1.08,1.78,1.08); scene.add(boss);
+const bTorso=new THREE.Mesh(new THREE.BoxGeometry(0.80,0.85,0.38), new THREE.MeshStandardMaterial({color:0x111111})); bTorso.position.y=1.18; boss.add(bTorso);
+const bHead=new THREE.Mesh(new THREE.SphereGeometry(0.24,16,16), skinMat); bHead.position.y=1.82; boss.add(bHead);
+const bossLabel=label("👑 BOSS","#000"); bossLabel.position.set(0,3.8,0); boss.add(bossLabel);
 function makeYourCar(type,isPoliceCar=false){
   const g=new THREE.Group();
   let mainColor=0x2a7a2a, secondary=0xffd700, hasSpoiler=true, isConvertible=false, stripeColor=null;
@@ -340,16 +362,8 @@ function makeYourCar(type,isPoliceCar=false){
   if(isPoliceCar){ mainColor=0xffffff; secondary=0x111111; hasSpoiler=false; }
   const paint=new THREE.MeshStandardMaterial({color:mainColor,metalness:0.92,roughness:0.15,envMapIntensity:1.6}); const paint2=new THREE.MeshStandardMaterial({color:secondary,metalness:0.9}); const glass=new THREE.MeshStandardMaterial({color:0x0a1a2a,metalness:1}); const black=new THREE.MeshStandardMaterial({color:0x111111});
   const lower=new THREE.Mesh(new THREE.BoxGeometry(3.0,0.75,6.2), paint); lower.position.y=0.75; lower.castShadow=true; g.add(lower);
-  if(isPoliceCar){
-    const blackHood=new THREE.Mesh(new THREE.BoxGeometry(2.9,0.35,1.8), black); blackHood.position.set(0,1.05,2.3); blackHood.rotation.x=-0.1; g.add(blackHood);
-    const blackTrunk=new THREE.Mesh(new THREE.BoxGeometry(2.9,0.35,1.6), black); blackTrunk.position.set(0,1.05,-2.4); g.add(blackTrunk);
-    const lightBar=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.18,0.5), new THREE.MeshStandardMaterial({color:0xffffff})); lightBar.position.set(0,1.95,0.2); g.add(lightBar);
-    const redLight=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.2,0.5), new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:2.5})); redLight.position.set(-0.5,1.95,0.2); g.add(redLight);
-    const blueLight=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.2,0.5), new THREE.MeshStandardMaterial({color:0x0000ff,emissive:0x0000ff,emissiveIntensity:2.5})); blueLight.position.set(0.5,1.95,0.2); g.add(blueLight);
-    g.userData.lightBar={redLight,blueLight};
-  } else {
-    const hood=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.35,1.6), type==='racer'?paint2:paint); hood.position.set(0,1.05,2.4); hood.rotation.x=-0.12; g.add(hood);
-  }
+  if(isPoliceCar){ const blackHood=new THREE.Mesh(new THREE.BoxGeometry(2.9,0.35,1.8), black); blackHood.position.set(0,1.05,2.3); g.add(blackHood); const lightBar=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.18,0.5), new THREE.MeshStandardMaterial({color:0xffffff})); lightBar.position.set(0,1.95,0.2); g.add(lightBar); const redLight=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.2,0.5), new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:2.5})); redLight.position.set(-0.5,1.95,0.2); g.add(redLight); const blueLight=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.2,0.5), new THREE.MeshStandardMaterial({color:0x0000ff,emissive:0x0000ff,emissiveIntensity:2.5})); blueLight.position.set(0.5,1.95,0.2); g.add(blueLight); g.userData.lightBar={redLight,blueLight}; }
+  else { const hood=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.35,1.6), type==='racer'?paint2:paint); hood.position.set(0,1.05,2.4); hood.rotation.x=-0.12; g.add(hood); }
   if(!isConvertible){ const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.7,2.8), glass); cabin.position.y=1.45; g.add(cabin); const roof=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.12,3.0), type==='bugatti'?black:paint); roof.position.y=1.85; g.add(roof); } else { const windshield=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.6,0.1), glass); windshield.position.set(0,1.45,1.2); windshield.rotation.x=-0.3; g.add(windshield); }
   if(stripeColor){ const s1=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.02,6.0), new THREE.MeshStandardMaterial({color:stripeColor})); s1.position.set(-0.6,1.15,0); g.add(s1); const s2=s1.clone(); s2.position.x=0.6; g.add(s2); }
   const led=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.1,0.08), new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:2.5})); led.position.set(0,0.9,3.25); g.add(led);
@@ -362,19 +376,24 @@ function makeYourCar(type,isPoliceCar=false){
 car=makeYourCar('racer'); car.position.set(-14,0,8); scene.add(car); currentVehicle=car;
 const carLabel=label("🚗 YOUR #62 RACER","#00c853"); carLabel.position.set(-14,4,8); scene.add(carLabel);
 for(let i=0;i<12;i++){ const tc=makeYourCar(['racer','blue','bugatti','grey','classic','white'][i%6]); tc.position.set(-300+i*50,0,i%2==0?6:-6); tc.rotation.y=Math.PI/2; scene.add(tc); trafficCars.push({mesh:tc,speed:0.25+Math.random()*0.15,dir:i%2==0?1:-1}); }
-for(let i=0;i<3;i++){ const pc=makeYourCar('classic',true); pc.position.set(70+i*8,0,18+i*3); pc.rotation.y=Math.PI/2; scene.add(pc); policeCars.push({mesh:pc,active:false,speed:0.38}); }
-for(let i=0;i<3;i++){ const pc=makeYourCar('classic',true); pc.position.set(100+i*20,0,30); scene.add(pc); policeCars.push({mesh:pc,active:false,speed:0.38}); }
+for(let i=0;i<6;i++){ const pc=makeYourCar('classic',true); pc.position.set(70+i*8,0,18+i*3); pc.rotation.y=Math.PI/2; scene.add(pc); policeCars.push({mesh:pc,active:false,speed:0.38}); }
 let velY=0, jumping=false, shootCooldown=0;
 function shoot(){
-  if(shootCooldown>0) return; const rates={Pistol:0.35,Rifle:0.12,Shotgun:0.8,SMG:0.08,Sniper:1.2}; shootCooldown=rates[currentWeapon]||0.3;
+  if(shootCooldown>0) return; if(ammo<=0){ showMsg('🔫 RELOADING...'); ammo=currentWeapon==='Pistol'?12:currentWeapon==='Shotgun'?6:currentWeapon==='Sniper'?5:30; updateHUD(); return; }
+  const rates={Pistol:0.35,Rifle:0.12,Shotgun:0.8,SMG:0.08,Sniper:1.2}; shootCooldown=rates[currentWeapon]||0.3; ammo--; updateHUD();
   peoples.forEach(p=>{ if(p.position.distanceTo(player.position)<15) p.userData.angry=true; }); enemies.forEach(en=>{ en.mesh.userData.angry=true; });
   wanted=Math.min(5,wanted+1); updateHUD(); if(wanted>=1){ policeCars.forEach(p=>p.active=true); policeOfficers.forEach(o=>o.userData.chasing=true); }
-  if(gunGroup) gunGroup.position.z-=0.05; setTimeout(()=>{ if(gunGroup) gunGroup.position.z=0.25; },80);
-  const dir=new THREE.Vector3(0,0,-1).applyEuler(new THREE.Euler(pitch,yaw,0)); const count=currentWeapon==='Shotgun'?5:1;
+  // Muzzle flash!
+  if(gunMuzzle){ gunMuzzle.visible=true; setTimeout(()=>{ if(gunMuzzle) gunMuzzle.visible=false; },60); }
+  if(gunGroup) gunGroup.position.z-=0.06; setTimeout(()=>{ if(gunGroup) gunGroup.position.z=0.25; },80);
+  // Camera shake for action!
+  camera.position.x+=(Math.random()-0.5)*0.1;
+  const spread=isAiming?0.005:0.02;
+  const dir=new THREE.Vector3((Math.random()-0.5)*spread,(Math.random()-0.5)*spread,-1).applyEuler(new THREE.Euler(pitch,yaw,0)); const count=currentWeapon==='Shotgun'?5:1;
   for(let i=0;i<count;i++){ const b=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8), new THREE.MeshBasicMaterial({color:0xffff00})); b.position.copy(player.position).add(new THREE.Vector3(0,1.5,0)); b.userData.dir=dir; scene.add(b); bullets.push(b); }
 }
 function animate(){
-  requestAnimationFrame(animate); if(document.getElementById('avatarSelect').style.display!=='none' || document.getElementById('menu').style.display==='flex'){ composer.render(); return; }
+  requestAnimationFrame(animate); if(document.getElementById('menu').style.display!=='none'){ composer.render(); return; }
   airplane.position.x+=1.2; if(airplane.position.x>450) airplane.position.x=-450; airplane.rotation.y=Math.PI/2;
   if(shootCooldown>0) shootCooldown-=0.016; if(isShooting && !inCar) shoot();
   const fwd=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)); const rgt=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)); isWalking=false;
@@ -386,18 +405,20 @@ function animate(){
     if(v.userData.wheels) v.userData.wheels.forEach(w=>{ w.rotation.x+=carSpeed*0.8; });
     yaw=v.rotation.y+Math.PI/2; player.position.copy(v.position); player.visible=false;
   } else {
-    const speed=isRunning?0.28:0.15; let move=new THREE.Vector3(); if(Math.abs(joyY)>0.1) move.add(fwd.clone().multiplyScalar(-joyY)); if(Math.abs(joyX)>0.1) move.add(rgt.clone().multiplyScalar(joyX));
+    const speed=isCrouching?0.08:0.22; let move=new THREE.Vector3(); if(Math.abs(joyY)>0.1) move.add(fwd.clone().multiplyScalar(-joyY)); if(Math.abs(joyX)>0.1) move.add(rgt.clone().multiplyScalar(joyX));
     if(move.length()>0){ move.normalize(); isWalking=true; playerVel.lerp(move.multiplyScalar(speed),0.18); } else playerVel.lerp(new THREE.Vector3(),0.2);
     player.position.add(playerVel); player.rotation.y=yaw+Math.PI; if(jumping){ player.position.y+=velY; velY-=0.012; if(player.position.y<=0){player.position.y=0; jumping=false;} }
   }
   if(window._doJump && !jumping && !inCar){ velY=0.22; jumping=true; window._doJump=false; }
-  if(isWalking){ walkTime+=0.18; const s=Math.sin(walkTime); playerParts.legL.rotation.x=s*0.7; playerParts.legR.rotation.x=-s*0.7; playerParts.armL.rotation.x=-s*0.5; playerParts.armR.rotation.x=s*0.5; player.position.y=Math.abs(Math.sin(walkTime))*0.04; } else { playerParts.legL.rotation.x*=0.85; playerParts.legR.rotation.x*=0.85; playerParts.armL.rotation.x*=0.85; playerParts.armR.rotation.x*=0.85; if(!jumping) player.position.y=0; }
+  // Action walk - Hero run!
+  if(isWalking){ walkTime+=0.22; const s=Math.sin(walkTime); playerParts.legL.rotation.x=s*0.85; playerParts.legR.rotation.x=-s*0.85; playerParts.armL.rotation.x=-s*0.6; playerParts.armR.rotation.x=s*0.6; if(!isAiming) playerParts.armR.rotation.x=-0.6; player.position.y=Math.abs(Math.sin(walkTime))*0.03; } else { playerParts.legL.rotation.x*=0.85; playerParts.legR.rotation.x*=0.85; playerParts.armL.rotation.x*=0.85; if(!isAiming) playerParts.armR.rotation.x*=0.85; else playerParts.armR.rotation.x=-0.6; if(!jumping) player.position.y=0; }
+  // Aim pose - Gun up!
+  if(isAiming && gunGroup){ gunGroup.rotation.x=-0.15; } else if(gunGroup){ gunGroup.rotation.x=0; }
   trafficLights.forEach(t=>{ t.timer++; if(t.timer>300){ t.timer=0; if(t.state==='red'){ t.state='green'; t.red.material.emissiveIntensity=0.1; t.green.material.emissiveIntensity=1.5; } else { t.state='red'; t.red.material.emissiveIntensity=1.5; t.green.material.emissiveIntensity=0.1; } } });
   const lightRed=trafficLights[0].state==='red'; trafficCars.forEach(tc=>{ if(!lightRed){ tc.mesh.position.x+=tc.speed*tc.dir; if(tc.mesh.position.x>350) tc.mesh.position.x=-350; if(tc.mesh.position.x<-350) tc.mesh.position.x=350; } });
   policeCars.forEach(pc=>{
     if(pc.mesh.userData.lightBar){ const t=Date.now()*0.01; pc.mesh.userData.lightBar.redLight.material.emissiveIntensity=Math.sin(t)>0?2.5:0.2; pc.mesh.userData.lightBar.blueLight.material.emissiveIntensity=Math.sin(t)>0?0.2:2.5; }
-    if(!pc.active) return;
-    const dir=player.position.clone().sub(pc.mesh.position); dir.y=0; const dist=dir.length(); dir.normalize(); pc.mesh.position.add(dir.multiplyScalar(pc.speed)); pc.mesh.lookAt(player.position.x,0,player.position.z);
+    if(!pc.active) return; const dir=player.position.clone().sub(pc.mesh.position); dir.y=0; const dist=dir.length(); dir.normalize(); pc.mesh.position.add(dir.multiplyScalar(pc.speed)); pc.mesh.lookAt(player.position.x,0,player.position.z);
     if(dist<3){ if(armor>0) armor-=0.5; else health-=0.5; updateHUD(); if(health<=0){ showCenter('WASTED'); setTimeout(()=>location.reload(),2000); } }
   });
   policeOfficers.forEach(off=>{
@@ -407,10 +428,13 @@ function animate(){
     u.legL.rotation.x=Math.sin(u.walkPhase)*0.6; u.legR.rotation.x=-Math.sin(u.walkPhase)*0.6; u.armL.rotation.x=-Math.sin(u.walkPhase)*0.4; u.armR.rotation.x=Math.sin(u.walkPhase)*0.4;
   });
   peoples.forEach(p=>{ const u=p.userData; u.change++; if(u.change>250){ u.dir=Math.random()*Math.PI*2; u.change=0; } p.position.x+=Math.sin(u.dir)*u.speed; p.position.z+=Math.cos(u.dir)*u.speed; p.rotation.y=u.dir; u.walkPhase+=0.15; u.legL.rotation.x=Math.sin(u.walkPhase)*0.6; u.legR.rotation.x=-Math.sin(u.walkPhase)*0.6; u.armL.rotation.x=-Math.sin(u.walkPhase)*0.4; u.armR.rotation.x=Math.sin(u.walkPhase)*0.4; if(Math.abs(p.position.x)>400) p.position.x=0; if(Math.abs(p.position.z)>400) p.position.z=0; if(u.angry) p.position.add(p.position.clone().sub(player.position).normalize().multiplyScalar(0.08)); });
-  if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===0){ showMsg('👑 BOSS: Welcome! All your cars, tattoo, police ready!'); missionStep=1; }
-  drawMinimap();
-  const camDist=inCar?10:7.5; camera.position.set(player.position.x+Math.sin(yaw)*camDist, 3.2+pitch*4, player.position.z+Math.cos(yaw)*camDist); camera.lookAt(player.position.x,1.7,player.position.z);
-  bullets.forEach((b,i)=>{ b.position.add(b.userData.dir.clone().multiplyScalar(1.8)); enemies.forEach((en,ei)=>{ if(b.position.distanceTo(en.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){ en.hp--; scene.remove(b); bullets.splice(i,1); if(en.hp<=0){ scene.remove(en.mesh); enemies.splice(ei,1); money+=2000; respect+=5; updateHUD(); showMsg('+$2,000!'); } } }); if(b.position.length()>500){ scene.remove(b); bullets.splice(i,1);} });
+  if(player.position.distanceTo(boss.position)<4 && mode==='mission' && missionStep===0){ showMsg('👑 BOSS: You look like ACTION HERO now! Go!'); missionStep=1; }
+  const ctx2=document.getElementById('mapCanvas').getContext('2d'); ctx2.fillStyle='#0a1a2a'; ctx2.fillRect(0,0,130,130); ctx2.fillStyle='#333'; ctx2.fillRect(0,60,130,10); ctx2.fillRect(60,0,10,130); const mx=65+player.position.x*0.15, my=65+player.position.z*0.15; ctx2.fillStyle='#fff'; ctx2.beginPath(); ctx2.arc(Math.max(8,Math.min(122,mx)),Math.max(8,Math.min(122,my)),4,0,Math.PI*2); ctx2.fill();
+  // Action Camera - Close shoulder when aiming, far when running!
+  const camDist=isAiming?4.5:inCar?10:7.2;
+  camera.position.set(player.position.x+Math.sin(yaw)*camDist, (isCrouching?2.2:3.2)+pitch*4, player.position.z+Math.cos(yaw)*camDist);
+  camera.lookAt(player.position.x, isCrouching?1.0:1.7, player.position.z);
+  bullets.forEach((b,i)=>{ b.position.add(b.userData.dir.clone().multiplyScalar(2.2)); enemies.forEach((en,ei)=>{ if(b.position.distanceTo(en.mesh.position.clone().add(new THREE.Vector3(0,1,0)))<1.4){ en.hp--; scene.remove(b); bullets.splice(i,1); if(en.hp<=0){ scene.remove(en.mesh); enemies.splice(ei,1); money+=2000; respect+=5; updateHUD(); showMsg('💥 HEADSHOT! +$2,000!'); } } }); if(b.position.length()>500){ scene.remove(b); bullets.splice(i,1);} });
   enemies.forEach(en=>{ const u=en.mesh.userData; if(!u.angry) return; const d=player.position.clone().sub(en.mesh.position); d.y=0; d.normalize(); en.mesh.position.add(d.multiplyScalar(0.05)); en.mesh.lookAt(player.position.x,0,player.position.z); if(en.mesh.position.distanceTo(player.position)<2){ if(armor>0) armor-=0.4; else health-=0.4; updateHUD(); if(health<=0){ showCenter('WASTED'); setTimeout(()=>location.reload(),1500); } } });
   composer.render();
 }
